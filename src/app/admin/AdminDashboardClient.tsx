@@ -972,21 +972,52 @@ export default function AdminDashboardClient({
           z-index: 30;
         }
         .sks-admin-brand {
-          padding: 18px 18px 16px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-          display: flex;
-          align-items: center;
-          gap: 12px;
+          padding: 16px 18px;
+          border-bottom: 1.5px solid rgba(233, 199, 135, 0.35);
+          background: rgba(0, 0, 0, 0.14);
+        }
+        a.sks-brand-link {
+          display: flex !important;
+          align-items: center !important;
+          gap: 12px !important;
+          text-decoration: none !important;
+          color: #ffffff !important;
         }
         .sks-admin-logo-wrap {
           background: #ffffff;
-          padding: 5px 9px;
+          padding: 5px 8px;
           border-radius: 10px;
           border: 1.5px solid #e9c787;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .sks-brand-title {
+          font-size: 15px !important;
+          font-weight: 800 !important;
+          letter-spacing: 0.04em !important;
+          color: #ffffff !important;
+          line-height: 1.2 !important;
+        }
+        .sks-brand-sub {
+          font-size: 10px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.12em !important;
+          text-transform: uppercase !important;
+          color: #e9c787 !important;
+          margin-top: 2px !important;
+          line-height: 1.2 !important;
+        }
+        .sks-workspace-label {
+          font-size: 10.5px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e9c787;
+          margin-bottom: 10px;
+          padding: 0 6px;
         }
         .sks-admin-nav-btn {
           width: 100%;
@@ -1393,28 +1424,32 @@ export default function AdminDashboardClient({
         className={`sks-admin-sidebar ${sidebarOpen ? "w-[252px]" : "w-0 overflow-hidden"}`}
       >
         <div className="sks-admin-brand">
-          <Link href="/" className="no-underline flex items-center gap-3">
+          <a
+            href="/admin"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.reload();
+            }}
+            className="sks-brand-link"
+            title="Refresh Admin Portal"
+          >
             <span className="sks-admin-logo-wrap">
               <img
                 src="/img/sksl.jpg"
                 alt="SKS INFI"
-                style={{ height: 28, width: "auto", objectFit: "contain", display: "block" }}
+                style={{ height: 30, width: "auto", objectFit: "contain", display: "block" }}
               />
             </span>
             <div>
-              <div className="text-sm font-bold tracking-wide text-white leading-tight">
-                SKS INFI
-              </div>
-              <div className="text-[10px] font-semibold tracking-widest uppercase text-[#e9c787]">
-                Admin Portal
-              </div>
+              <div className="sks-brand-title">SKS INFI</div>
+              <div className="sks-brand-sub">Admin Portal</div>
             </div>
-          </Link>
+          </a>
         </div>
 
         <nav className="p-4 flex-1 flex flex-col justify-between">
           <div>
-            <div className="text-[10.5px] uppercase tracking-widest text-white/50 font-bold mb-3 px-2">
+            <div className="sks-workspace-label">
               Workspace
             </div>
 
