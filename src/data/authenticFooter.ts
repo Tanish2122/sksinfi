@@ -89,7 +89,9 @@ export const authenticFooterHtml = `<style>
 
       <!-- Column 1: Logo + Contact + Offices -->
       <div class="footer-col-brand">
-        <img src="/img/sksl.jpg" alt="SKS Infi" class="mb-3" style="width: 145px; max-width: 100%; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <a href="/" id="footer-brand-logo" style="display: inline-block; cursor: pointer; text-decoration: none;" title="SKS INFI Home">
+          <img src="/img/sksl.jpg" alt="SKS Infi" class="mb-3" style="width: 145px; max-width: 100%; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        </a>
 
         <div class="d-flex align-items-start mb-2">
           <i class="fa fa-phone clricn me-2 mt-1" style="font-size: 12px; flex-shrink: 0;"></i>

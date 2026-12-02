@@ -525,9 +525,17 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
           >
             {/* Left: Brand Logo & Tagline with subtle vertical divider */}
             <div className="flex items-center shrink-0">
-              <Link
+              <a
                 href="/"
-                className="inline-flex items-center shrink-0 no-underline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (window.location.pathname === "/") {
+                    window.location.reload();
+                  } else {
+                    window.location.assign("/");
+                  }
+                }}
+                className="inline-flex items-center shrink-0 no-underline cursor-pointer"
               >
                 <img
                   src="/img/sksl.jpg"
@@ -541,7 +549,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                   }}
                   className="block max-w-[135px] sm:max-w-[165px] xl:max-w-[185px]"
                 />
-              </Link>
+              </a>
               {/* Vertical gold divider after logo (Desktop xl only) */}
               <div
                 style={{
@@ -790,11 +798,19 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             >
               {/* Drawer Top Bar */}
               <div className="p-3.5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
-                <Link
+                <a
                   href="/"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    if (window.location.pathname === "/") {
+                      window.location.reload();
+                    } else {
+                      window.location.assign("/");
+                    }
+                  }}
                   style={{ textDecoration: "none" }}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 cursor-pointer"
                 >
                   <img
                     src="/img/sksl.jpg"
@@ -807,7 +823,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                       objectFit: "contain"
                     }}
                   />
-                </Link>
+                </a>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close drawer"

@@ -7,16 +7,36 @@ export default function Footer() {
   useEffect(() => {
     // Scroll-to-top handler
     const scrollUpBtn = document.querySelector(".scroll-up");
+    const handleScrollClick = (e: Event) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     if (scrollUpBtn) {
-      const handleClick = (e: Event) => {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-      scrollUpBtn.addEventListener("click", handleClick);
-      return () => {
-        scrollUpBtn.removeEventListener("click", handleClick);
-      };
+      scrollUpBtn.addEventListener("click", handleScrollClick);
     }
+
+    // Footer logo click -> full page refresh to home
+    const footerLogo = document.getElementById("footer-brand-logo");
+    const handleLogoClick = (e: Event) => {
+      e.preventDefault();
+      if (window.location.pathname === "/") {
+        window.location.reload();
+      } else {
+        window.location.assign("/");
+      }
+    };
+    if (footerLogo) {
+      footerLogo.addEventListener("click", handleLogoClick);
+    }
+
+    return () => {
+      if (scrollUpBtn) {
+        scrollUpBtn.removeEventListener("click", handleScrollClick);
+      }
+      if (footerLogo) {
+        footerLogo.removeEventListener("click", handleLogoClick);
+      }
+    };
   }, []);
 
   const normalizedFooterHtml = authenticFooterHtml.replace(/\r\n/g, "\n");
