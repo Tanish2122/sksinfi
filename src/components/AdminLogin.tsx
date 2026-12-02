@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, User, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowLeft } from "lucide-react";
+import { Lock, User, Eye, EyeOff, AlertCircle, ArrowLeft } from "lucide-react";
 
 interface AdminLoginProps {
   isConfigured: boolean;
@@ -75,25 +75,31 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
         }
         .sks-login-header {
           background: linear-gradient(135deg, #06353e 0%, #094b57 60%, #0b5c6b 100%);
-          padding: 30px 28px 26px;
+          padding: 28px 28px 24px;
           text-align: center;
           border-bottom: 3px solid #b69455;
         }
-        .sks-login-badge {
-          width: 60px;
-          height: 60px;
-          margin: 0 auto 14px;
-          border-radius: 16px;
-          background: rgba(182, 148, 85, 0.16);
-          border: 1.5px solid rgba(233, 199, 135, 0.65);
-          display: flex;
+        .sks-login-logo-box {
+          display: inline-flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+          background: #ffffff;
+          padding: 8px 16px;
+          border-radius: 14px;
+          border: 2px solid #e9c787;
+          margin: 0 auto 14px;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+        }
+        .sks-login-logo-img {
+          height: 46px;
+          width: auto;
+          max-width: 180px;
+          object-fit: contain;
+          display: block;
         }
         .sks-login-title {
           margin: 0 !important;
-          font-size: 22px !important;
+          font-size: 21px !important;
           font-weight: 700 !important;
           letter-spacing: 0.06em !important;
           color: #ffffff !important;
@@ -119,64 +125,72 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
           color: #094b57;
           margin-bottom: 7px;
         }
-        .sks-input-wrap {
-          position: relative;
+        .sks-field-box {
+          display: flex;
+          align-items: stretch;
+          width: 100%;
+          height: 48px;
+          background-color: #f8fafc;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 12px;
+          overflow: hidden;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .sks-field-box:focus-within {
+          background-color: #ffffff;
+          border-color: #094b57;
+          box-shadow: 0 0 0 4px rgba(9, 75, 87, 0.14);
+        }
+        .sks-field-icon {
+          width: 44px;
+          flex-shrink: 0;
           display: flex;
           align-items: center;
+          justify-content: center;
+          background-color: #f1f5f9;
+          border-right: 1px solid #e2e8f0;
+          color: #094b57;
         }
-        .sks-input-icon {
-          position: absolute;
-          left: 14px;
-          top: 50%;
-          transform: translateY(-50%);
-          color: #64748b;
-          pointer-events: none;
-          display: flex;
-          align-items: center;
-        }
-        .sks-login-input {
+        form .sks-field-box input.sks-field-input[type="text"],
+        form .sks-field-box input.sks-field-input[type="password"] {
+          flex: 1 1 auto !important;
           width: 100% !important;
-          height: 48px !important;
-          min-height: 48px !important;
-          padding: 10px 44px 10px 42px !important;
+          min-width: 0 !important;
+          height: 100% !important;
+          min-height: 0 !important;
+          margin: 0 !important;
+          padding: 0 14px !important;
+          border: none !important;
+          border-radius: 0 !important;
+          background: transparent !important;
+          box-shadow: none !important;
+          outline: none !important;
           font-size: 14px !important;
           font-weight: 500 !important;
           color: #0f172a !important;
-          background-color: #f8fafc !important;
-          border: 1.5px solid #cbd5e1 !important;
-          border-radius: 12px !important;
-          transition: all 0.2s ease !important;
-          box-shadow: none !important;
+          line-height: 1.4 !important;
         }
-        .sks-login-input::placeholder {
+        form .sks-field-box input.sks-field-input::placeholder {
           color: #94a3b8 !important;
           font-weight: 400 !important;
-        }
-        .sks-login-input:focus {
-          background-color: #ffffff !important;
-          border-color: #094b57 !important;
-          box-shadow: 0 0 0 4px rgba(9, 75, 87, 0.14) !important;
-          outline: none !important;
+          opacity: 1 !important;
         }
         .sks-eye-btn {
-          position: absolute;
-          right: 10px;
-          top: 50%;
-          transform: translateY(-50%);
+          width: 42px;
+          flex-shrink: 0;
           background: transparent;
           border: none;
           color: #64748b;
           cursor: pointer;
-          padding: 6px;
+          padding: 0;
           display: flex;
           align-items: center;
           justify-content: center;
-          border-radius: 8px;
           transition: color 0.15s ease, background 0.15s ease;
         }
         .sks-eye-btn:hover {
           color: #094b57;
-          background: #e2e8f0;
+          background: #f1f5f9;
         }
         .sks-submit-btn {
           width: 100%;
@@ -241,8 +255,12 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
 
       <div className="sks-login-card">
         <div className="sks-login-header">
-          <div className="sks-login-badge">
-            <ShieldCheck style={{ width: 30, height: 30, color: "#e9c787" }} />
+          <div className="sks-login-logo-box">
+            <img
+              src="/img/sksl.jpg"
+              alt="SKS INFI Logo"
+              className="sks-login-logo-img"
+            />
           </div>
           <h1 className="sks-login-title">SKS INFI ADMIN</h1>
           <p className="sks-login-subtitle">
@@ -299,8 +317,8 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
               <label htmlFor="admin-username" className="sks-login-label">
                 Admin ID
               </label>
-              <div className="sks-input-wrap">
-                <span className="sks-input-icon">
+              <div className="sks-field-box">
+                <span className="sks-field-icon">
                   <User style={{ width: 17, height: 17 }} />
                 </span>
                 <input
@@ -312,7 +330,7 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter Admin ID"
-                  className="sks-login-input"
+                  className="sks-field-input"
                 />
               </div>
             </div>
@@ -321,8 +339,8 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
               <label htmlFor="admin-password" className="sks-login-label">
                 Password
               </label>
-              <div className="sks-input-wrap">
-                <span className="sks-input-icon">
+              <div className="sks-field-box">
+                <span className="sks-field-icon">
                   <Lock style={{ width: 17, height: 17 }} />
                 </span>
                 <input
@@ -334,7 +352,7 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter Password"
-                  className="sks-login-input"
+                  className="sks-field-input"
                 />
                 <button
                   type="button"
