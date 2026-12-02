@@ -50,61 +50,259 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
   };
 
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center p-4"
-      style={{
-        background: "linear-gradient(135deg, #073842 0%, #094b57 50%, #0b5a69 100%)",
-      }}
-    >
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-white/10">
-        {/* Top Header */}
-        <div
-          className="px-8 py-7 text-center text-white"
-          style={{
-            background: "linear-gradient(135deg, #094b57 0%, #0d6170 100%)",
-            borderBottom: "3px solid #b69455",
-          }}
-        >
-          <div className="w-14 h-14 mx-auto mb-3 rounded-full bg-white/10 border border-[#b69455]/60 flex items-center justify-center">
-            <ShieldCheck className="w-7 h-7 text-[#b69455]" />
+    <div className="sks-login-page">
+      <style>{`
+        .sks-login-page {
+          min-height: 100vh;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 24px 16px;
+          background:
+            radial-gradient(circle at 18% 20%, rgba(182, 148, 85, 0.22) 0%, transparent 42%),
+            radial-gradient(circle at 85% 80%, rgba(18, 133, 153, 0.28) 0%, transparent 45%),
+            linear-gradient(135deg, #04252b 0%, #094b57 52%, #0d6272 100%);
+          font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .sks-login-card {
+          width: 100%;
+          max-width: 430px;
+          background: #ffffff;
+          border-radius: 22px;
+          overflow: hidden;
+          box-shadow: 0 28px 65px rgba(2, 22, 27, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+        }
+        .sks-login-header {
+          background: linear-gradient(135deg, #06353e 0%, #094b57 60%, #0b5c6b 100%);
+          padding: 30px 28px 26px;
+          text-align: center;
+          border-bottom: 3px solid #b69455;
+        }
+        .sks-login-badge {
+          width: 60px;
+          height: 60px;
+          margin: 0 auto 14px;
+          border-radius: 16px;
+          background: rgba(182, 148, 85, 0.16);
+          border: 1.5px solid rgba(233, 199, 135, 0.65);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+        .sks-login-title {
+          margin: 0 !important;
+          font-size: 22px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.06em !important;
+          color: #ffffff !important;
+          line-height: 1.25 !important;
+        }
+        .sks-login-subtitle {
+          margin: 6px 0 0 !important;
+          font-size: 12.5px !important;
+          font-weight: 500 !important;
+          color: #f3dfb8 !important;
+          line-height: 1.4 !important;
+        }
+        .sks-login-body {
+          padding: 28px 28px 24px;
+          background: #ffffff;
+        }
+        .sks-login-label {
+          display: block;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #094b57;
+          margin-bottom: 7px;
+        }
+        .sks-input-wrap {
+          position: relative;
+          display: flex;
+          align-items: center;
+        }
+        .sks-input-icon {
+          position: absolute;
+          left: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #64748b;
+          pointer-events: none;
+          display: flex;
+          align-items: center;
+        }
+        .sks-login-input {
+          width: 100% !important;
+          height: 48px !important;
+          min-height: 48px !important;
+          padding: 10px 44px 10px 42px !important;
+          font-size: 14px !important;
+          font-weight: 500 !important;
+          color: #0f172a !important;
+          background-color: #f8fafc !important;
+          border: 1.5px solid #cbd5e1 !important;
+          border-radius: 12px !important;
+          transition: all 0.2s ease !important;
+          box-shadow: none !important;
+        }
+        .sks-login-input::placeholder {
+          color: #94a3b8 !important;
+          font-weight: 400 !important;
+        }
+        .sks-login-input:focus {
+          background-color: #ffffff !important;
+          border-color: #094b57 !important;
+          box-shadow: 0 0 0 4px rgba(9, 75, 87, 0.14) !important;
+          outline: none !important;
+        }
+        .sks-eye-btn {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: transparent;
+          border: none;
+          color: #64748b;
+          cursor: pointer;
+          padding: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 8px;
+          transition: color 0.15s ease, background 0.15s ease;
+        }
+        .sks-eye-btn:hover {
+          color: #094b57;
+          background: #e2e8f0;
+        }
+        .sks-submit-btn {
+          width: 100%;
+          height: 48px;
+          margin-top: 6px;
+          border: none;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #094b57 0%, #0d6878 100%);
+          color: #ffffff;
+          font-size: 14.5px;
+          font-weight: 700;
+          letter-spacing: 0.03em;
+          cursor: pointer;
+          box-shadow: 0 10px 22px rgba(9, 75, 87, 0.28);
+          transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .sks-submit-btn:hover:not(:disabled) {
+          filter: brightness(1.06);
+          box-shadow: 0 12px 26px rgba(9, 75, 87, 0.36);
+          transform: translateY(-1px);
+        }
+        .sks-submit-btn:active:not(:disabled) {
+          transform: translateY(0);
+        }
+        .sks-submit-btn:disabled {
+          opacity: 0.55;
+          cursor: not-allowed;
+        }
+        .sks-login-footer {
+          padding: 15px 28px;
+          background: #f8fafc;
+          border-top: 1px solid #e2e8f0;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 12px;
+        }
+        .sks-back-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: #094b57 !important;
+          font-weight: 600 !important;
+          text-decoration: none !important;
+        }
+        .sks-back-link:hover {
+          color: #b69455 !important;
+        }
+        .sks-security-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: rgba(182, 148, 85, 0.14);
+          color: #85662c;
+          font-weight: 600;
+          font-size: 11px;
+        }
+      `}</style>
+
+      <div className="sks-login-card">
+        <div className="sks-login-header">
+          <div className="sks-login-badge">
+            <ShieldCheck style={{ width: 30, height: 30, color: "#e9c787" }} />
           </div>
-          <h1 className="text-xl font-bold tracking-wide m-0">SKS INFI ADMIN</h1>
-          <p className="text-xs text-slate-200 mt-1 mb-0">
-            Authorized Personnel Only — Secure Backend Access
+          <h1 className="sks-login-title">SKS INFI ADMIN</h1>
+          <p className="sks-login-subtitle">
+            Authorized Personnel Only • Secure Backend Access
           </p>
         </div>
 
-        {/* Form Body */}
-        <div className="p-8">
+        <div className="sks-login-body">
           {!isConfigured && (
-            <div className="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-              <div className="font-bold flex items-center gap-1.5 mb-1">
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+            <div
+              style={{
+                marginBottom: 18,
+                padding: "12px 14px",
+                borderRadius: 12,
+                background: "#fffbeb",
+                border: "1px solid #fcd34d",
+                color: "#78350f",
+                fontSize: 12,
+                lineHeight: 1.5,
+              }}
+            >
+              <div style={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <AlertCircle style={{ width: 16, height: 16, color: "#d97706", flexShrink: 0 }} />
                 <span>Admin Credentials Not Configured</span>
               </div>
               Set <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> in your{" "}
-              <code>.env.local</code> (local) or Vercel Project Environment Variables to enable
-              login.
+              <code>.env.local</code> or Vercel Environment Variables.
             </div>
           )}
 
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+            <div
+              style={{
+                marginBottom: 18,
+                padding: "12px 14px",
+                borderRadius: 12,
+                background: "#fef2f2",
+                border: "1px solid #fecaca",
+                color: "#b91c1c",
+                fontSize: 12.5,
+                fontWeight: 600,
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <AlertCircle style={{ width: 16, height: 16, color: "#dc2626", flexShrink: 0 }} />
               <span>{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <div>
-              <label
-                htmlFor="admin-username"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
-              >
+              <label htmlFor="admin-username" className="sks-login-label">
                 Admin ID
               </label>
-              <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <div className="sks-input-wrap">
+                <span className="sks-input-icon">
+                  <User style={{ width: 17, height: 17 }} />
+                </span>
                 <input
                   id="admin-username"
                   name="username"
@@ -114,20 +312,19 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter Admin ID"
-                  className="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#094b57] focus:ring-2 focus:ring-[#094b57]/15 text-slate-800"
+                  className="sks-login-input"
                 />
               </div>
             </div>
 
             <div>
-              <label
-                htmlFor="admin-password"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
-              >
+              <label htmlFor="admin-password" className="sks-login-label">
                 Password
               </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <div className="sks-input-wrap">
+                <span className="sks-input-icon">
+                  <Lock style={{ width: 17, height: 17 }} />
+                </span>
                 <input
                   id="admin-password"
                   name="password"
@@ -137,15 +334,19 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter Password"
-                  className="w-full pl-10 pr-11 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#094b57] focus:ring-2 focus:ring-[#094b57]/15 text-slate-800"
+                  className="sks-login-input"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer p-1"
+                  className="sks-eye-btn"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? (
+                    <EyeOff style={{ width: 17, height: 17 }} />
+                  ) : (
+                    <Eye style={{ width: 17, height: 17 }} />
+                  )}
                 </button>
               </div>
             </div>
@@ -153,22 +354,22 @@ export default function AdminLogin({ isConfigured }: AdminLoginProps) {
             <button
               type="submit"
               disabled={loading || !isConfigured}
-              className="w-full py-3 rounded-xl text-white font-bold text-sm tracking-wide transition border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
-              style={{ backgroundColor: "#094b57" }}
+              className="sks-submit-btn"
             >
               {loading ? "Verifying..." : "Sign In to Admin Panel"}
             </button>
           </form>
+        </div>
 
-          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-[#094b57] hover:underline font-medium no-underline"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" /> Back to Website
-            </Link>
-            <span>Protected by HMAC Session</span>
-          </div>
+        <div className="sks-login-footer">
+          <Link href="/" className="sks-back-link">
+            <ArrowLeft style={{ width: 14, height: 14 }} />
+            <span>Back to Website</span>
+          </Link>
+          <span className="sks-security-pill">
+            <Lock style={{ width: 11, height: 11 }} />
+            <span>Protected Session</span>
+          </span>
         </div>
       </div>
     </div>
