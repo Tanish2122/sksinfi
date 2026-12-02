@@ -279,16 +279,16 @@ export default function EnquiryModal({
     >
       <div className="enquiry-modal-card relative w-full max-w-[560px] max-h-[92vh] flex flex-col bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-200/90 my-auto">
         {/* Header Bar */}
-        <div className="enquiry-modal-header shrink-0 bg-gradient-to-r from-[#052b32] via-[#094b57] to-[#0d5e6d] px-5 py-4 sm:px-6 sm:py-5 text-white flex justify-between items-start gap-4 border-b-2 border-[#b69455]/40">
+        <div className="enquiry-modal-header shrink-0 flex justify-between items-start gap-4">
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-[#f9f0df] uppercase tracking-wider bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
+            <div className="enquiry-modal-badge">
               <Sparkles size={11} className="text-[#e9c787] shrink-0" />
               <span>SKS INFI Fast-Track Desk</span>
             </div>
-            <h3 id="enquiry-modal-title" className="text-lg sm:text-xl font-extrabold text-white leading-snug">
+            <h3 id="enquiry-modal-title">
               Get Free Instant Eligibility & Quote
             </h3>
-            <p className="text-xs text-white/80 m-0 leading-relaxed">
+            <p className="enquiry-modal-subtitle">
               Personalised bank quotes &amp; rate comparison within 30 minutes.
             </p>
           </div>
@@ -296,14 +296,14 @@ export default function EnquiryModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition cursor-pointer shrink-0"
+            className="enquiry-modal-close"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
+        <div className="enquiry-modal-body overflow-y-auto">
           {success ? (
             <div className="py-6 sm:py-8 text-center space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
@@ -329,7 +329,7 @@ export default function EnquiryModal({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="enquiry-modal-form space-y-3.5">
+            <form onSubmit={handleSubmit} className="enquiry-modal-form">
               {errorMsg && (
                 <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200">
                   {errorMsg}
@@ -460,7 +460,7 @@ export default function EnquiryModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#094b57] via-[#0c6170] to-[#094b57] hover:from-[#06333b] hover:to-[#094b57] text-white py-3 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer border-0"
+                  className="enquiry-modal-submit disabled:opacity-50"
                 >
                   {loading ? (
                     <>
@@ -476,7 +476,7 @@ export default function EnquiryModal({
                 </button>
               </div>
 
-              <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 text-center pt-0.5">
+              <div className="enquiry-modal-trust flex items-center justify-center gap-1.5 text-center">
                 <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
                 <span>Your information is 100% confidential. No spam guaranteed.</span>
               </div>
