@@ -29,10 +29,6 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   {
-    label: "HOME",
-    href: "/"
-  },
-  {
     label: "ABOUT US",
     href: "/about"
   },
@@ -568,35 +564,10 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
               }}
             >
               {NAV_ITEMS.map((item) => {
-                const isHome = item.label === "HOME";
                 const isContact = item.label === "CONTACT US";
                 const hasChildren = item.children && item.children.length > 0;
                 const isTwoCols = item.columns === 2;
                 const isOpen = activeDropdown === item.label;
-
-                if (isHome) {
-                  return (
-                    <div key={item.label} className="relative py-1 shrink-0 flex items-center">
-                      <Link
-                        href={item.href}
-                        style={{
-                          backgroundColor: "#b7832f",
-                          color: "#ffffff",
-                          textDecoration: "none",
-                          whiteSpace: "nowrap",
-                          fontSize: "12.5px",
-                          letterSpacing: "0.03em",
-                          fontWeight: 600,
-                          padding: "6px 16px",
-                          borderRadius: "9999px"
-                        }}
-                        className="sks-main-nav-link relative inline-flex items-center justify-center uppercase shadow-xs hover:bg-[#a67426] active:scale-95 transition-all duration-200"
-                      >
-                        <span>HOME</span>
-                      </Link>
-                    </div>
-                  );
-                }
 
                 if (isContact) {
                   return (
@@ -877,30 +848,9 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
               {/* Drawer Scrollable Navigation */}
               <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-1">
                 {NAV_ITEMS.map((item) => {
-                  const isHome = item.label === "HOME";
                   const hasChildren = item.children && item.children.length > 0;
                   const isExpanded = !!mobileExpanded[item.label];
                   const active = isItemActive(item);
-
-                  if (isHome) {
-                    return (
-                      <div key={item.label} className="border-b border-gray-100/80 pt-1 pb-2.5 mb-2">
-                        <Link
-                          href={item.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          style={{
-                            backgroundColor: "#b7832f",
-                            color: "#ffffff",
-                            textDecoration: "none"
-                          }}
-                          className="w-full flex items-center justify-between py-2.5 px-3.5 text-xs font-bold uppercase tracking-wider rounded-xl shadow-xs hover:bg-[#a67426] active:scale-[0.99] transition-all"
-                        >
-                          <span>HOME</span>
-                          <ChevronRight className="w-4 h-4 text-white/90" />
-                        </Link>
-                      </div>
-                    );
-                  }
 
                   return (
                     <div
