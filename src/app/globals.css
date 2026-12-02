@@ -1489,6 +1489,89 @@ label,
 }
 
 /* ==========================================================================
+   ENQUIRY MODAL FORM SCOPED STYLING (Clean fit & zero overflow)
+   ========================================================================== */
+@keyframes enquiryModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.enquiry-modal-card {
+  animation: enquiryModalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enquiry-modal-header h3 {
+  color: #ffffff !important;
+  margin: 4px 0 2px 0 !important;
+}
+
+.enquiry-modal-form label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 5px !important;
+  display: block !important;
+  line-height: 1.3 !important;
+}
+
+.enquiry-modal-form input[type="text"],
+.enquiry-modal-form input[type="email"],
+.enquiry-modal-form input[type="tel"],
+.enquiry-modal-form select {
+  height: 42px !important;
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  padding: 8px 13px !important;
+  font-size: 13.5px !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  line-height: 1.4 !important;
+}
+
+.enquiry-modal-form input.enquiry-amount-input {
+  padding-left: 30px !important;
+}
+
+.enquiry-modal-form select {
+  padding-right: 34px !important;
+  cursor: pointer;
+}
+
+.enquiry-modal-form textarea {
+  min-height: 70px !important;
+  height: 70px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  padding: 9px 13px !important;
+  font-size: 13.5px !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  resize: none !important;
+  line-height: 1.45 !important;
+}
+
+.enquiry-modal-form input:hover,
+.enquiry-modal-form select:hover,
+.enquiry-modal-form textarea:hover {
+  border-color: #cbd5e1 !important;
+}
+
+.enquiry-modal-form input:focus,
+.enquiry-modal-form select:focus,
+.enquiry-modal-form textarea:focus {
+  background-color: #ffffff !important;
+  border-color: #094b57 !important;
+  box-shadow: 0 0 0 3px rgba(9, 75, 87, 0.14) !important;
+}
+
+/* ==========================================================================
    CALCULATOR INPUTS & SLIDERS STYLING
    ========================================================================== */
 .calc-compact-input,
