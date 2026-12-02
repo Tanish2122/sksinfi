@@ -1308,6 +1308,61 @@ export default function AdminDashboardClient({
           font-weight: 600 !important;
           color: #0f172a !important;
         }
+        .sks-quick-section {
+          margin-top: 26px;
+          padding-top: 16px;
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .sks-quick-heading {
+          font-size: 10.5px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #e9c787;
+          padding: 0 4px;
+          margin-bottom: 2px;
+        }
+        a.sks-quick-link-gold {
+          display: flex !important;
+          align-items: center !important;
+          gap: 9px !important;
+          padding: 9px 12px !important;
+          border-radius: 10px !important;
+          background: rgba(182, 148, 85, 0.22) !important;
+          border: 1px solid rgba(233, 199, 135, 0.5) !important;
+          color: #fef3c7 !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          text-decoration: none !important;
+          transition: all 0.16s ease !important;
+        }
+        a.sks-quick-link-gold:hover {
+          background: rgba(182, 148, 85, 0.36) !important;
+          color: #ffffff !important;
+          border-color: #e9c787 !important;
+        }
+        a.sks-quick-link-white {
+          display: flex !important;
+          align-items: center !important;
+          gap: 9px !important;
+          padding: 9px 12px !important;
+          border-radius: 10px !important;
+          background: rgba(255, 255, 255, 0.1) !important;
+          border: 1px solid rgba(255, 255, 255, 0.24) !important;
+          color: #ffffff !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          text-decoration: none !important;
+          transition: all 0.16s ease !important;
+        }
+        a.sks-quick-link-white:hover {
+          background: rgba(255, 255, 255, 0.2) !important;
+          color: #ffffff !important;
+          border-color: rgba(255, 255, 255, 0.45) !important;
+        }
       `}</style>
 
       {/* Toast Notification */}
@@ -1476,24 +1531,24 @@ export default function AdminDashboardClient({
             </ul>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-white/10 space-y-2.5 px-2">
-            <div className="text-[10.5px] uppercase tracking-widest text-white/45 font-bold">
+          <div className="sks-quick-section">
+            <div className="sks-quick-heading">
               Quick Links
             </div>
             <Link
               href="/blogs"
               target="_blank"
-              className="text-xs text-[#e9c787] hover:text-white flex items-center gap-2 no-underline font-medium"
+              className="sks-quick-link-gold"
             >
-              <i className="fa fa-arrow-up-right-from-square text-[11px]"></i>
+              <i className="fa fa-arrow-up-right-from-square" style={{ fontSize: 12, color: "#e9c787" }}></i>
               <span>View Live Blog Section</span>
             </Link>
             <Link
               href="/"
               target="_blank"
-              className="text-xs text-white/75 hover:text-white flex items-center gap-2 no-underline font-medium"
+              className="sks-quick-link-white"
             >
-              <i className="fa fa-globe text-[11px]"></i>
+              <i className="fa fa-globe" style={{ fontSize: 12, color: "#99f6e4" }}></i>
               <span>Visit Live Website</span>
             </Link>
           </div>
