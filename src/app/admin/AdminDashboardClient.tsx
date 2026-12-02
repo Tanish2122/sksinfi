@@ -1049,15 +1049,145 @@ export default function AdminDashboardClient({
         }
         .sks-admin-topbar {
           background: #ffffff;
-          border-bottom: 1px solid #e2e8f0;
-          min-height: 68px;
-          padding: 10px 24px;
+          border-bottom: 1.5px solid #e2e8f0;
+          min-height: 70px;
+          padding: 12px 24px;
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 16px;
           flex-wrap: wrap;
-          box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+          box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .sks-topbar-left {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        button.sks-topbar-toggle {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          background: #eef7f8;
+          border: 1px solid #cbe3e7;
+          color: #094b57 !important;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.16s ease;
+          flex-shrink: 0;
+        }
+        button.sks-topbar-toggle:hover {
+          background: #094b57;
+          color: #ffffff !important;
+        }
+        .sks-topbar-title {
+          font-size: 15.5px;
+          font-weight: 700;
+          color: #094b57;
+          line-height: 1.25;
+        }
+        .sks-topbar-subtitle {
+          font-size: 11.5px;
+          font-weight: 500;
+          color: #64748b;
+          margin-top: 2px;
+        }
+        .sks-topbar-actions {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        button.sks-topbar-refresh {
+          height: 36px;
+          padding: 0 14px;
+          border-radius: 10px;
+          background: #f8fafc;
+          border: 1px solid #cbd5e1;
+          color: #094b57 !important;
+          font-size: 12px;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+        button.sks-topbar-refresh:hover {
+          background: #eef7f8;
+          border-color: #094b57;
+        }
+        .sks-topbar-user {
+          height: 36px;
+          padding: 0 12px 0 6px;
+          border-radius: 10px;
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .sks-topbar-avatar {
+          width: 24px;
+          height: 24px;
+          border-radius: 999px;
+          background: #094b57;
+          color: #ffffff;
+          font-size: 11px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-transform: uppercase;
+        }
+        .sks-topbar-username {
+          font-size: 12px;
+          font-weight: 700;
+          color: #0f172a;
+        }
+        a.sks-topbar-home {
+          height: 36px !important;
+          padding: 0 14px !important;
+          border-radius: 10px !important;
+          background: linear-gradient(135deg, #b69455 0%, #a38042 100%) !important;
+          color: #ffffff !important;
+          font-size: 12px !important;
+          font-weight: 700 !important;
+          text-decoration: none !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 6px !important;
+          box-shadow: 0 3px 10px rgba(182, 148, 85, 0.28) !important;
+          transition: all 0.15s ease !important;
+        }
+        a.sks-topbar-home:hover {
+          filter: brightness(1.06);
+          color: #ffffff !important;
+        }
+        button.sks-topbar-logout {
+          height: 36px;
+          padding: 0 14px;
+          border-radius: 10px;
+          background: #dc2626;
+          border: none;
+          color: #ffffff !important;
+          font-size: 12px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          cursor: pointer;
+          box-shadow: 0 3px 10px rgba(220, 38, 38, 0.24);
+          transition: background 0.15s ease;
+        }
+        button.sks-topbar-logout:hover:not(:disabled) {
+          background: #b91c1c;
+        }
+        button.sks-topbar-logout:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
         }
         .sks-admin-title-h1 {
           margin: 0 !important;
@@ -1594,56 +1724,56 @@ export default function AdminDashboardClient({
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Bar */}
         <header className="sks-admin-topbar">
-          <div className="flex items-center gap-3.5">
+          <div className="sks-topbar-left">
             <button
               type="button"
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#094b57] flex items-center justify-center border-none cursor-pointer transition"
+              className="sks-topbar-toggle"
               title="Toggle Sidebar"
             >
               <i className="fa fa-bars text-sm"></i>
             </button>
             <div>
-              <div className="text-sm font-bold text-[#094b57] leading-tight">
+              <div className="sks-topbar-title">
                 {activeTab === "blogs" && "Blog Articles & Editorial Management"}
                 {activeTab === "contact" && "Contact Enquiries"}
                 {activeTab === "partner" && "Partner Applications"}
                 {activeTab === "loan" && "Loan Inquiries"}
                 {activeTab === "banner" && "Banner & Pop-Up Images"}
               </div>
-              <div className="text-[11px] text-slate-500">
+              <div className="sks-topbar-subtitle">
                 SKS INFI Financial Consultancy • Control Center
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="sks-topbar-actions">
             <button
               type="button"
               onClick={fetchAllData}
-              className="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition border border-slate-200 cursor-pointer"
+              className="sks-topbar-refresh"
               title="Refresh Data"
             >
               <i
-                className={`fa fa-rotate-right text-[#094b57] ${
+                className={`fa fa-rotate-right ${
                   loading || blogsLoading ? "animate-spin" : ""
                 }`}
               ></i>
               <span>Refresh</span>
             </button>
 
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
-              <span className="w-6 h-6 rounded-full bg-[#094b57] text-white text-[11px] font-bold flex items-center justify-center uppercase">
+            <div className="sks-topbar-user">
+              <span className="sks-topbar-avatar">
                 {adminUsername.charAt(0)}
               </span>
-              <span className="text-xs font-semibold text-slate-700">{adminUsername}</span>
+              <span className="sks-topbar-username">{adminUsername}</span>
             </div>
 
             <Link
               href="/"
-              className="text-xs font-semibold bg-[#b69455] hover:bg-[#9b7c42] text-white px-3 py-2 rounded-lg transition no-underline flex items-center gap-1.5 shadow-sm"
+              className="sks-topbar-home"
             >
-              <i className="fa fa-house text-[11px]"></i>
+              <i className="fa fa-house" style={{ fontSize: 11 }}></i>
               <span>Home</span>
             </Link>
 
@@ -1651,10 +1781,10 @@ export default function AdminDashboardClient({
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-lg transition border-none cursor-pointer flex items-center gap-1.5 shadow-sm disabled:opacity-60"
+              className="sks-topbar-logout"
               title="Sign out of Admin Panel"
             >
-              <i className="fa fa-right-from-bracket text-[11px]"></i>
+              <i className="fa fa-right-from-bracket" style={{ fontSize: 11 }}></i>
               <span>{loggingOut ? "Exiting..." : "Logout"}</span>
             </button>
           </div>
