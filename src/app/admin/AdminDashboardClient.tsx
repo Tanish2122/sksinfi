@@ -948,13 +948,230 @@ export default function AdminDashboardClient({
   }, [blogs, blogCategoryFilter, blogSearch]);
 
   const allCategories = getAllCategories();
+  const featuredBlogsCount = blogs.filter((b) => b.featured).length;
 
   return (
-    <div className="flex min-h-screen bg-[#f1f2f7] font-sans antialiased text-[#333]">
+    <div className="sks-admin-shell">
+      <style>{`
+        .sks-admin-shell {
+          display: flex;
+          min-height: 100vh;
+          background: #f1f5f9;
+          color: #1e293b;
+          font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .sks-admin-sidebar {
+          background: linear-gradient(180deg, #05282e 0%, #094b57 65%, #0a5563 100%);
+          color: #ffffff;
+          flex-shrink: 0;
+          transition: width 0.25s ease, padding 0.25s ease;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: 4px 0 24px rgba(4, 37, 43, 0.14);
+          z-index: 30;
+        }
+        .sks-admin-brand {
+          padding: 18px 18px 16px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .sks-admin-logo-wrap {
+          background: #ffffff;
+          padding: 5px 9px;
+          border-radius: 10px;
+          border: 1.5px solid #e9c787;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .sks-admin-nav-btn {
+          width: 100%;
+          text-align: left;
+          padding: 10px 12px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border: none;
+          cursor: pointer;
+          font-size: 13px;
+          transition: all 0.16s ease;
+        }
+        .sks-admin-nav-btn.is-active {
+          background: linear-gradient(135deg, #b69455 0%, #c8a665 100%);
+          color: #ffffff;
+          font-weight: 700;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        }
+        .sks-admin-nav-btn:not(.is-active) {
+          background: transparent;
+          color: rgba(255, 255, 255, 0.78);
+          font-weight: 500;
+        }
+        .sks-admin-nav-btn:not(.is-active):hover {
+          background: rgba(255, 255, 255, 0.1);
+          color: #ffffff;
+        }
+        .sks-admin-topbar {
+          background: #ffffff;
+          border-bottom: 1px solid #e2e8f0;
+          min-height: 68px;
+          padding: 10px 24px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        }
+        .sks-admin-title-h1 {
+          margin: 0 !important;
+          font-size: 20px !important;
+          font-weight: 700 !important;
+          color: #094b57 !important;
+          line-height: 1.25 !important;
+        }
+        .sks-admin-sub-p {
+          margin: 3px 0 0 !important;
+          font-size: 12.5px !important;
+          color: #64748b !important;
+          line-height: 1.4 !important;
+        }
+        .sks-stat-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+          gap: 16px;
+          margin-bottom: 22px;
+        }
+        .sks-stat-card {
+          background: #ffffff;
+          border-radius: 16px;
+          padding: 18px 20px;
+          border: 1.5px solid #e2e8f0;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+          cursor: pointer;
+          text-align: left;
+          transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+          box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+        .sks-stat-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 24px rgba(9, 75, 87, 0.1);
+          border-color: #cbd5e1;
+        }
+        .sks-stat-card.is-selected {
+          border-color: #b69455;
+          box-shadow: 0 10px 24px rgba(182, 148, 85, 0.16);
+        }
+        .sks-panel-card {
+          background: #ffffff;
+          border-radius: 18px;
+          padding: 24px;
+          border: 1px solid #e2e8f0;
+          box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+        }
+        .sks-search-box {
+          display: flex;
+          align-items: center;
+          height: 44px;
+          background: #f8fafc;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 11px;
+          overflow: hidden;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .sks-search-box:focus-within {
+          background: #ffffff;
+          border-color: #094b57;
+          box-shadow: 0 0 0 3px rgba(9, 75, 87, 0.12);
+        }
+        .sks-search-box-icon {
+          width: 40px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #64748b;
+        }
+        .sks-search-box input.sks-search-input[type="text"] {
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          height: 100% !important;
+          min-height: 0 !important;
+          border: none !important;
+          background: transparent !important;
+          box-shadow: none !important;
+          outline: none !important;
+          padding: 0 10px 0 0 !important;
+          font-size: 13px !important;
+          color: #0f172a !important;
+        }
+        .sks-select-box select.sks-cat-select {
+          width: 100% !important;
+          height: 44px !important;
+          min-height: 44px !important;
+          border-radius: 11px !important;
+          border: 1.5px solid #cbd5e1 !important;
+          background: #f8fafc !important;
+          padding: 0 14px !important;
+          font-size: 13px !important;
+          font-weight: 500 !important;
+          color: #0f172a !important;
+        }
+        .sks-admin-table-wrap {
+          overflow-x: auto;
+          border: 1px solid #e2e8f0;
+          border-radius: 14px;
+          background: #ffffff;
+        }
+        .sks-admin-table {
+          width: 100%;
+          border-collapse: collapse;
+          text-align: left;
+          font-size: 13px;
+          color: #334155;
+        }
+        .sks-admin-table thead tr {
+          background: #f8fafc;
+          border-bottom: 1.5px solid #e2e8f0;
+        }
+        .sks-admin-table thead th {
+          padding: 13px 14px;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #094b57;
+          white-space: nowrap;
+        }
+        .sks-admin-table tbody tr {
+          border-bottom: 1px solid #f1f5f9;
+          transition: background-color 0.14s ease;
+        }
+        .sks-admin-table tbody tr:last-child {
+          border-bottom: none;
+        }
+        .sks-admin-table tbody tr:hover {
+          background: #f8fafc;
+        }
+        .sks-admin-table tbody td {
+          padding: 13px 14px;
+          vertical-align: middle;
+        }
+      `}</style>
+
       {/* Toast Notification */}
       {notification && (
         <div
-          className={`fixed top-5 right-5 z-[10000] px-5 py-3 rounded-lg shadow-xl text-white text-sm font-semibold flex items-center gap-3 transition-all duration-300 ${
+          className={`fixed top-5 right-5 z-[10000] px-5 py-3 rounded-xl shadow-2xl text-white text-sm font-semibold flex items-center gap-3 transition-all duration-300 ${
             notification.type === "success" ? "bg-emerald-600" : "bg-red-600"
           }`}
         >
@@ -966,7 +1183,7 @@ export default function AdminDashboardClient({
           <span>{notification.message}</span>
           <button
             onClick={() => setNotification(null)}
-            className="text-white/80 hover:text-white ml-2 text-xs"
+            className="text-white/80 hover:text-white ml-2 text-xs bg-transparent border-none cursor-pointer"
           >
             ✕
           </button>
@@ -976,148 +1193,166 @@ export default function AdminDashboardClient({
       {/* Left Panel Sidebar */}
       <aside
         id="left-panel"
-        className={`bg-[#272c33] text-white flex-shrink-0 transition-all duration-300 min-h-screen ${
-          sidebarOpen ? "w-[240px]" : "w-0 overflow-hidden"
-        }`}
+        className={`sks-admin-sidebar ${sidebarOpen ? "w-[252px]" : "w-0 overflow-hidden"}`}
       >
-        <div className="p-4 border-b border-[#343b45]">
-          <Link
-            href="/"
-            className="text-lg font-bold tracking-wider text-white flex items-center gap-2 no-underline"
-          >
-            <span className="text-[#b69455]">SKS INFI</span> ADMIN
+        <div className="sks-admin-brand">
+          <Link href="/" className="no-underline flex items-center gap-3">
+            <span className="sks-admin-logo-wrap">
+              <img
+                src="/img/sksl.jpg"
+                alt="SKS INFI"
+                style={{ height: 28, width: "auto", objectFit: "contain", display: "block" }}
+              />
+            </span>
+            <div>
+              <div className="text-sm font-bold tracking-wide text-white leading-tight">
+                SKS INFI
+              </div>
+              <div className="text-[10px] font-semibold tracking-widest uppercase text-[#e9c787]">
+                Admin Portal
+              </div>
+            </div>
           </Link>
         </div>
 
-        <nav className="p-4">
-          <div className="text-[11px] uppercase tracking-wider text-[#7e8d9f] font-bold mb-3">
-            Menu
+        <nav className="p-4 flex-1 flex flex-col justify-between">
+          <div>
+            <div className="text-[10.5px] uppercase tracking-widest text-white/50 font-bold mb-3 px-2">
+              Workspace
+            </div>
+
+            <ul className="space-y-1.5 list-none p-0 m-0">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("blogs")}
+                  className={`sks-admin-nav-btn ${activeTab === "blogs" ? "is-active" : ""}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <i className="fa fa-newspaper text-xs w-4 text-center"></i>
+                    <span>Blog Articles</span>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      activeTab === "blogs"
+                        ? "bg-black/20 text-white"
+                        : "bg-white/10 text-white/85"
+                    }`}
+                  >
+                    {blogs.length}
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("contact")}
+                  className={`sks-admin-nav-btn ${activeTab === "contact" ? "is-active" : ""}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <i className="fa fa-envelope text-xs w-4 text-center"></i>
+                    <span>Contact Leads</span>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      activeTab === "contact"
+                        ? "bg-black/20 text-white"
+                        : "bg-white/10 text-white/85"
+                    }`}
+                  >
+                    {contactLeads.length}
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("loan")}
+                  className={`sks-admin-nav-btn ${activeTab === "loan" ? "is-active" : ""}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <i className="fa fa-money-bill-wave text-xs w-4 text-center"></i>
+                    <span>Loan Enquiry</span>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      activeTab === "loan"
+                        ? "bg-black/20 text-white"
+                        : "bg-white/10 text-white/85"
+                    }`}
+                  >
+                    {loanLeads.length}
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("partner")}
+                  className={`sks-admin-nav-btn ${activeTab === "partner" ? "is-active" : ""}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <i className="fa fa-handshake text-xs w-4 text-center"></i>
+                    <span>Partner With Us</span>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      activeTab === "partner"
+                        ? "bg-black/20 text-white"
+                        : "bg-white/10 text-white/85"
+                    }`}
+                  >
+                    {partnerLeads.length}
+                  </span>
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("banner")}
+                  className={`sks-admin-nav-btn ${activeTab === "banner" ? "is-active" : ""}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <i className="fa fa-image text-xs w-4 text-center"></i>
+                    <span>POP UP Banner</span>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      activeTab === "banner"
+                        ? "bg-black/20 text-white"
+                        : "bg-white/10 text-white/85"
+                    }`}
+                  >
+                    {banners.length}
+                  </span>
+                </button>
+              </li>
+            </ul>
           </div>
 
-          <ul className="space-y-1 text-sm list-none p-0 m-0">
-            {/* Blogs Tab (Primary) */}
-            <li>
-              <button
-                type="button"
-                onClick={() => setActiveTab("blogs")}
-                className={`w-full text-left px-3 py-2.5 rounded transition flex items-center justify-between border-none cursor-pointer ${
-                  activeTab === "blogs"
-                    ? "bg-[#b69455] text-white font-bold shadow-sm"
-                    : "text-[#a4b0be] hover:bg-[#343b45] hover:text-white bg-transparent"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <i className="fa fa-newspaper text-xs"></i>
-                  <span>Blog Articles</span>
-                </div>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    activeTab === "blogs"
-                      ? "bg-black/25 text-white"
-                      : "bg-[#343b45] text-slate-300"
-                  }`}
-                >
-                  {blogs.length}
-                </span>
-              </button>
-            </li>
-
-            {/* Leads Tabs */}
-            <li>
-              <button
-                type="button"
-                onClick={() => setActiveTab("contact")}
-                className={`w-full text-left px-3 py-2.5 rounded transition flex items-center justify-between border-none cursor-pointer ${
-                  activeTab === "contact"
-                    ? "bg-[#083d5d] text-white font-bold shadow-sm"
-                    : "text-[#a4b0be] hover:bg-[#343b45] hover:text-white bg-transparent"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <i className="fa fa-envelope text-xs"></i>
-                  <span>Contact Leads</span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#343b45] text-slate-300">
-                  {contactLeads.length}
-                </span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                type="button"
-                onClick={() => setActiveTab("loan")}
-                className={`w-full text-left px-3 py-2.5 rounded transition flex items-center justify-between border-none cursor-pointer ${
-                  activeTab === "loan"
-                    ? "bg-[#083d5d] text-white font-bold shadow-sm"
-                    : "text-[#a4b0be] hover:bg-[#343b45] hover:text-white bg-transparent"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <i className="fa fa-money-bill-wave text-xs"></i>
-                  <span>Loan Enquiry</span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#343b45] text-slate-300">
-                  {loanLeads.length}
-                </span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                type="button"
-                onClick={() => setActiveTab("partner")}
-                className={`w-full text-left px-3 py-2.5 rounded transition flex items-center justify-between border-none cursor-pointer ${
-                  activeTab === "partner"
-                    ? "bg-[#083d5d] text-white font-bold shadow-sm"
-                    : "text-[#a4b0be] hover:bg-[#343b45] hover:text-white bg-transparent"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <i className="fa fa-handshake text-xs"></i>
-                  <span>Partner With Us</span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#343b45] text-slate-300">
-                  {partnerLeads.length}
-                </span>
-              </button>
-            </li>
-
-            <li>
-              <button
-                type="button"
-                onClick={() => setActiveTab("banner")}
-                className={`w-full text-left px-3 py-2.5 rounded transition flex items-center justify-between border-none cursor-pointer ${
-                  activeTab === "banner"
-                    ? "bg-[#083d5d] text-white font-bold shadow-sm"
-                    : "text-[#a4b0be] hover:bg-[#343b45] hover:text-white bg-transparent"
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <i className="fa fa-image text-xs"></i>
-                  <span>POP UP Banner</span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#343b45] text-slate-300">
-                  {banners.length}
-                </span>
-              </button>
-            </li>
-          </ul>
-
-          <div className="mt-8 pt-4 border-t border-[#343b45] space-y-2">
+          <div className="mt-8 pt-4 border-t border-white/10 space-y-2.5 px-2">
+            <div className="text-[10.5px] uppercase tracking-widest text-white/45 font-bold">
+              Quick Links
+            </div>
             <Link
               href="/blogs"
               target="_blank"
-              className="text-xs text-[#b69455] hover:text-[#d3b477] flex items-center gap-2 no-underline"
+              className="text-xs text-[#e9c787] hover:text-white flex items-center gap-2 no-underline font-medium"
             >
-              <i className="fa fa-arrow-up-right-from-square"></i> View Live Blog Section
+              <i className="fa fa-arrow-up-right-from-square text-[11px]"></i>
+              <span>View Live Blog Section</span>
             </Link>
             <Link
               href="/"
               target="_blank"
-              className="text-xs text-[#a4b0be] hover:text-white flex items-center gap-2 no-underline"
+              className="text-xs text-white/75 hover:text-white flex items-center gap-2 no-underline font-medium"
             >
-              <i className="fa fa-globe"></i> Visit Website
+              <i className="fa fa-globe text-[11px]"></i>
+              <span>Visit Live Website</span>
             </Link>
           </div>
         </nav>
@@ -1126,531 +1361,653 @@ export default function AdminDashboardClient({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Bar */}
-        <header className="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 shadow-sm">
-          <div className="flex items-center gap-4">
+        <header className="sks-admin-topbar">
+          <div className="flex items-center gap-3.5">
             <button
               type="button"
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="text-slate-600 hover:text-slate-900 focus:outline-none bg-transparent border-none cursor-pointer p-1"
-              title="Toggle Menu"
+              className="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#094b57] flex items-center justify-center border-none cursor-pointer transition"
+              title="Toggle Sidebar"
             >
-              <i className="fa fa-bars text-lg"></i>
+              <i className="fa fa-bars text-sm"></i>
             </button>
-            <span className="text-sm font-semibold text-slate-800">
-              {activeTab === "blogs" && "Blog Articles & Editorial Management"}
-              {activeTab === "contact" && "Contact Leads"}
-              {activeTab === "partner" && "Partner Applications"}
-              {activeTab === "loan" && "Loan Inquiries"}
-              {activeTab === "banner" && "Banner & Pop-Up Images"}
-            </span>
+            <div>
+              <div className="text-sm font-bold text-[#094b57] leading-tight">
+                {activeTab === "blogs" && "Blog Articles & Editorial Management"}
+                {activeTab === "contact" && "Contact Enquiries"}
+                {activeTab === "partner" && "Partner Applications"}
+                {activeTab === "loan" && "Loan Inquiries"}
+                {activeTab === "banner" && "Banner & Pop-Up Images"}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                SKS INFI Financial Consultancy • Control Center
+              </div>
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <button
+              type="button"
               onClick={fetchAllData}
-              className="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded flex items-center gap-1.5 transition border-none cursor-pointer"
+              className="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition border border-slate-200 cursor-pointer"
               title="Refresh Data"
             >
               <i
-                className={`fa fa-rotate-right ${
+                className={`fa fa-rotate-right text-[#094b57] ${
                   loading || blogsLoading ? "animate-spin" : ""
                 }`}
               ></i>
               <span>Refresh</span>
             </button>
 
-            <div className="flex items-center gap-2 border-l border-slate-200 pl-4">
+            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+              <span className="w-6 h-6 rounded-full bg-[#094b57] text-white text-[11px] font-bold flex items-center justify-center uppercase">
+                {adminUsername.charAt(0)}
+              </span>
               <span className="text-xs font-semibold text-slate-700">{adminUsername}</span>
-              <Link
-                href="/"
-                className="text-xs bg-[#b69455] hover:bg-[#96773d] text-white px-2.5 py-1 rounded transition no-underline flex items-center gap-1"
-              >
-                <i className="fa fa-house text-[11px]"></i> Home
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={loggingOut}
-                className="text-xs bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded transition border-none cursor-pointer flex items-center gap-1 disabled:opacity-60"
-                title="Sign out of Admin Panel"
-              >
-                <i className="fa fa-right-from-bracket text-[11px]"></i>
-                <span>{loggingOut ? "..." : "Logout"}</span>
-              </button>
             </div>
+
+            <Link
+              href="/"
+              className="text-xs font-semibold bg-[#b69455] hover:bg-[#9b7c42] text-white px-3 py-2 rounded-lg transition no-underline flex items-center gap-1.5 shadow-sm"
+            >
+              <i className="fa fa-house text-[11px]"></i>
+              <span>Home</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-lg transition border-none cursor-pointer flex items-center gap-1.5 shadow-sm disabled:opacity-60"
+              title="Sign out of Admin Panel"
+            >
+              <i className="fa fa-right-from-bracket text-[11px]"></i>
+              <span>{loggingOut ? "Exiting..." : "Logout"}</span>
+            </button>
           </div>
         </header>
 
         {/* Content Body */}
-        <main className="p-6 flex-1 overflow-y-auto">
-          <div className="max-w-7xl mx-auto bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-            {/* ============================================================== */}
-            {/* TAB 1: BLOGS MANAGEMENT                                        */}
-            {/* ============================================================== */}
-            {activeTab === "blogs" && (
-              <div>
-                {/* Header row with Add Button */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-slate-200">
-                  <div>
-                    <h1 className="text-2xl font-bold text-slate-900 m-0">
-                      Blog Articles & Guides
-                    </h1>
-                    <p className="text-xs text-slate-500 m-0 mt-1">
-                      Publish, edit, and optimize financial articles with real-time slug routing.
-                    </p>
+        <main className="p-5 sm:p-6 flex-1 overflow-y-auto">
+          <div className="max-w-7xl mx-auto">
+            {/* Overview KPI Cards */}
+            <div className="sks-stat-grid">
+              <button
+                type="button"
+                onClick={() => setActiveTab("blogs")}
+                className={`sks-stat-card ${activeTab === "blogs" ? "is-selected" : ""}`}
+              >
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Blog Articles
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleRestoreDefaultBlogs}
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition border border-slate-300 cursor-pointer"
-                      title="Restore original 6 sample advisory articles"
-                    >
-                      <i className="fa fa-rotate-left text-slate-500"></i>
-                      <span>Restore Defaults</span>
-                    </button>
-                    <button
-                      id="btn-add-new-article"
-                      type="button"
-                      onClick={handleOpenCreateBlog}
-                      style={{ backgroundColor: "#b69455" }}
-                      className="hover:bg-[#96773d] text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg flex items-center gap-2 shadow-sm transition border-none cursor-pointer"
-                    >
-                      <i className="fa fa-plus"></i>
-                      <span>Add New Article</span>
-                    </button>
+                  <div className="text-2xl font-extrabold text-[#094b57] mt-1">
+                    {blogs.length}
+                  </div>
+                  <div className="text-[11px] text-amber-700 font-semibold mt-0.5">
+                    {featuredBlogsCount} Featured
                   </div>
                 </div>
+                <div className="w-11 h-11 rounded-xl bg-[#eef7f8] text-[#094b57] flex items-center justify-center text-lg">
+                  <i className="fa fa-newspaper"></i>
+                </div>
+              </button>
 
-                {/* Filter and Search Bar */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 my-4">
-                  {/* Search Input */}
-                  <div className="md:col-span-2 relative">
-                    <input
-                      type="text"
-                      placeholder="Search articles by title, slug or tag..."
-                      value={blogSearch}
-                      onChange={(e) => setBlogSearch(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:border-[#b69455] transition"
-                    />
-                    <i className="fa fa-search absolute left-3 top-3 text-slate-400 text-xs pointer-events-none"></i>
-                    {blogSearch && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("contact")}
+                className={`sks-stat-card ${activeTab === "contact" ? "is-selected" : ""}`}
+              >
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Contact Leads
+                  </div>
+                  <div className="text-2xl font-extrabold text-[#094b57] mt-1">
+                    {contactLeads.length}
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                    General inquiries
+                  </div>
+                </div>
+                <div className="w-11 h-11 rounded-xl bg-amber-50 text-[#b69455] flex items-center justify-center text-lg">
+                  <i className="fa fa-envelope"></i>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("loan")}
+                className={`sks-stat-card ${activeTab === "loan" ? "is-selected" : ""}`}
+              >
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Loan Enquiries
+                  </div>
+                  <div className="text-2xl font-extrabold text-[#094b57] mt-1">
+                    {loanLeads.length}
+                  </div>
+                  <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">
+                    Active requests
+                  </div>
+                </div>
+                <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
+                  <i className="fa fa-money-bill-wave"></i>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("partner")}
+                className={`sks-stat-card ${activeTab === "partner" ? "is-selected" : ""}`}
+              >
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Partner Leads
+                  </div>
+                  <div className="text-2xl font-extrabold text-[#094b57] mt-1">
+                    {partnerLeads.length}
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                    DSA &amp; referrals
+                  </div>
+                </div>
+                <div className="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg">
+                  <i className="fa fa-handshake"></i>
+                </div>
+              </button>
+            </div>
+
+            <div className="sks-panel-card">
+              {/* ============================================================== */}
+              {/* TAB 1: BLOGS MANAGEMENT                                        */}
+              {/* ============================================================== */}
+              {activeTab === "blogs" && (
+                <div>
+                  {/* Header row with Add Button */}
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-slate-200">
+                    <div>
+                      <h1 className="sks-admin-title-h1">Blog Articles &amp; Guides</h1>
+                      <p className="sks-admin-sub-p">
+                        Publish, edit, and optimize financial articles with real-time slug routing.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2.5 flex-wrap">
                       <button
-                        onClick={() => setBlogSearch("")}
-                        className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 bg-transparent border-none cursor-pointer text-xs"
+                        type="button"
+                        onClick={handleRestoreDefaultBlogs}
+                        className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition border border-slate-300 cursor-pointer"
+                        title="Restore original sample advisory articles"
                       >
-                        ✕
+                        <i className="fa fa-rotate-left text-slate-500"></i>
+                        <span>Restore Defaults</span>
                       </button>
-                    )}
+                      <button
+                        id="btn-add-new-article"
+                        type="button"
+                        onClick={handleOpenCreateBlog}
+                        style={{ backgroundColor: "#094b57" }}
+                        className="hover:opacity-95 text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm transition border-none cursor-pointer"
+                      >
+                        <i className="fa fa-plus text-[#e9c787]"></i>
+                        <span>Add New Article</span>
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Category Filter */}
-                  <div>
-                    <select
-                      value={blogCategoryFilter}
-                      onChange={(e) => setBlogCategoryFilter(e.target.value)}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white text-slate-700 focus:outline-none focus:border-[#b69455]"
-                    >
-                      {allCategories.map((cat) => (
-                        <option key={cat} value={cat}>
-                          {cat === "All" ? "All Categories" : cat}
-                        </option>
-                      ))}
-                    </select>
+                  {/* Filter and Search Bar */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 my-5">
+                    <div className="md:col-span-2 sks-search-box">
+                      <span className="sks-search-box-icon">
+                        <i className="fa fa-search text-xs"></i>
+                      </span>
+                      <input
+                        type="text"
+                        placeholder="Search articles by title, slug or tag..."
+                        value={blogSearch}
+                        onChange={(e) => setBlogSearch(e.target.value)}
+                        className="sks-search-input"
+                      />
+                      {blogSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setBlogSearch("")}
+                          className="px-3 text-slate-400 hover:text-slate-700 bg-transparent border-none cursor-pointer text-xs"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="sks-select-box">
+                      <select
+                        value={blogCategoryFilter}
+                        onChange={(e) => setBlogCategoryFilter(e.target.value)}
+                        className="sks-cat-select"
+                      >
+                        {allCategories.map((cat) => (
+                          <option key={cat} value={cat}>
+                            {cat === "All" ? "All Categories" : cat}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Blog Articles Table */}
+                  <div className="sks-admin-table-wrap">
+                    <table className="sks-admin-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: 52, textAlign: "center" }}>#</th>
+                          <th style={{ width: 84 }}>Cover</th>
+                          <th>Title &amp; URL Slug</th>
+                          <th style={{ width: 140 }}>Category</th>
+                          <th style={{ width: 125 }}>Date</th>
+                          <th style={{ width: 100, textAlign: "center" }}>Featured</th>
+                          <th style={{ width: 145, textAlign: "center" }}>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {blogsLoading ? (
+                          <tr>
+                            <td colSpan={7} className="text-center py-12 text-slate-400">
+                              <i className="fa fa-spinner fa-spin text-lg mr-2"></i> Loading articles...
+                            </td>
+                          </tr>
+                        ) : filteredBlogs.length === 0 ? (
+                          <tr>
+                            <td colSpan={7} className="text-center py-12 text-slate-400">
+                              No articles match your search criteria.
+                            </td>
+                          </tr>
+                        ) : (
+                          filteredBlogs.map((blog, idx) => (
+                            <tr key={blog.slug}>
+                              <td className="text-center font-bold text-slate-400">{idx + 1}</td>
+                              <td>
+                                <img
+                                  src={blog.coverImage || "/images/homeloan.avif"}
+                                  alt={blog.title}
+                                  className="w-16 h-12 object-cover rounded-lg border border-slate-200 shadow-xs"
+                                  onError={(e) => {
+                                    (e.target as HTMLImageElement).src = "/images/homeloan.avif";
+                                  }}
+                                />
+                              </td>
+                              <td>
+                                <div className="font-bold text-slate-900 text-sm mb-0.5 line-clamp-1">
+                                  {blog.title}
+                                </div>
+                                <div className="flex items-center gap-1.5 text-slate-500 font-mono text-[11px]">
+                                  <span>/blogs/{blog.slug}</span>
+                                  <Link
+                                    href={`/blogs/${blog.slug}`}
+                                    target="_blank"
+                                    className="text-[#b69455] hover:underline"
+                                    title="Open live article"
+                                  >
+                                    <i className="fa fa-arrow-up-right-from-square text-[10px]"></i>
+                                  </Link>
+                                </div>
+                              </td>
+                              <td>
+                                <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef7f8] text-[#094b57]">
+                                  {blog.category}
+                                </span>
+                              </td>
+                              <td className="text-slate-500 font-medium whitespace-nowrap text-xs">
+                                {formatDate(blog.publishedDate)}
+                              </td>
+                              <td className="text-center">
+                                {blog.featured ? (
+                                  <span className="inline-flex items-center gap-1 text-amber-700 font-bold text-[11px] bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                                    <i className="fa fa-star text-[10px]"></i> Yes
+                                  </span>
+                                ) : (
+                                  <span className="text-slate-300 text-xs">—</span>
+                                )}
+                              </td>
+                              <td className="text-center">
+                                <div className="flex items-center justify-center gap-1.5">
+                                  <Link
+                                    href={`/blogs/${blog.slug}`}
+                                    target="_blank"
+                                    className="w-8 h-8 rounded-lg text-slate-600 hover:text-[#094b57] hover:bg-slate-100 flex items-center justify-center transition"
+                                    title="Preview live"
+                                  >
+                                    <i className="fa fa-eye"></i>
+                                  </Link>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenEditBlog(blog)}
+                                    className="w-8 h-8 rounded-lg text-sky-600 hover:text-sky-800 hover:bg-sky-50 flex items-center justify-center transition border-none bg-transparent cursor-pointer"
+                                    title="Edit Article"
+                                  >
+                                    <i className="fa fa-pen-to-square"></i>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteBlog(blog.slug, blog.title)}
+                                    className="w-8 h-8 rounded-lg text-rose-600 hover:text-rose-800 hover:bg-rose-50 flex items-center justify-center transition border-none bg-transparent cursor-pointer"
+                                    title="Delete Article"
+                                  >
+                                    <i className="fa fa-trash"></i>
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
+              )}
 
-                {/* Blog Articles Table */}
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs text-slate-700">
-                    <thead>
-                      <tr className="bg-slate-100 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
-                        <th className="p-3 w-12 text-center">#</th>
-                        <th className="p-3 w-20">Cover</th>
-                        <th className="p-3">Title & URL Slug</th>
-                        <th className="p-3 w-32">Category</th>
-                        <th className="p-3 w-28">Date</th>
-                        <th className="p-3 w-24 text-center">Featured</th>
-                        <th className="p-3 w-40 text-center">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {blogsLoading ? (
+              {/* ============================================================== */}
+              {/* TAB 2: CONTACT DETAILS                                         */}
+              {/* ============================================================== */}
+              {activeTab === "contact" && (
+                <div>
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-5 border-b border-slate-200 mb-5">
+                    <div>
+                      <h1 className="sks-admin-title-h1">Contact Enquiries</h1>
+                      <p className="sks-admin-sub-p">
+                        Website contact form submissions from prospective clients.
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-[#eef7f8] text-[#094b57]">
+                      Total: {contactLeads.length}
+                    </span>
+                  </div>
+
+                  <div className="sks-admin-table-wrap">
+                    <table className="sks-admin-table">
+                      <thead>
                         <tr>
-                          <td colSpan={7} className="text-center py-12 text-slate-400">
-                            <i className="fa fa-spinner fa-spin text-lg mr-2"></i> Loading articles...
-                          </td>
+                          <th style={{ width: 55, textAlign: "center" }}>#</th>
+                          <th>Name</th>
+                          <th>Mobile No.</th>
+                          <th>Email</th>
+                          <th>Address</th>
+                          <th>Message</th>
+                          <th style={{ width: 110, textAlign: "center" }}>Action</th>
                         </tr>
-                      ) : filteredBlogs.length === 0 ? (
-                        <tr>
-                          <td colSpan={7} className="text-center py-12 text-slate-400">
-                            No articles match your search criteria.
-                          </td>
-                        </tr>
-                      ) : (
-                        filteredBlogs.map((blog, idx) => (
-                          <tr key={blog.slug} className="hover:bg-slate-50/80 transition">
-                            <td className="p-3 text-center font-bold text-slate-400">
-                              {idx + 1}
+                      </thead>
+                      <tbody>
+                        {contactLeads.length === 0 ? (
+                          <tr>
+                            <td colSpan={7} className="text-center py-12 text-slate-400">
+                              No contact inquiries found.
                             </td>
-                            <td className="p-3">
+                          </tr>
+                        ) : (
+                          contactLeads.map((row, idx) => (
+                            <tr key={row.id || idx}>
+                              <td className="font-bold text-slate-400 text-center">{idx + 1}</td>
+                              <td className="font-semibold text-slate-900">{row.name}</td>
+                              <td>
+                                <a
+                                  href={`tel:${row.phone}`}
+                                  className="text-[#094b57] font-semibold hover:underline no-underline"
+                                >
+                                  {row.phone}
+                                </a>
+                              </td>
+                              <td className="text-slate-600">{row.email}</td>
+                              <td className="text-slate-600">{row.address || "Jaipur"}</td>
+                              <td className="text-slate-600 text-xs max-w-xs">{row.message}</td>
+                              <td className="text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete("contact", row.id)}
+                                  className="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition border border-rose-200 cursor-pointer"
+                                >
+                                  Delete
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ============================================================== */}
+              {/* TAB 3: PARTNER LEADS                                           */}
+              {/* ============================================================== */}
+              {activeTab === "partner" && (
+                <div>
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-5 border-b border-slate-200 mb-5">
+                    <div>
+                      <h1 className="sks-admin-title-h1">Partner With Us Leads</h1>
+                      <p className="sks-admin-sub-p">
+                        DSA &amp; business partnership applications submitted via the portal.
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-[#eef7f8] text-[#094b57]">
+                      Total: {partnerLeads.length}
+                    </span>
+                  </div>
+
+                  <div className="sks-admin-table-wrap">
+                    <table className="sks-admin-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: 55, textAlign: "center" }}>#</th>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Mobile No.</th>
+                          <th>Country</th>
+                          <th>City</th>
+                          <th>Product</th>
+                          <th>Message</th>
+                          <th style={{ width: 110, textAlign: "center" }}>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {partnerLeads.length === 0 ? (
+                          <tr>
+                            <td colSpan={9} className="text-center py-12 text-slate-400">
+                              No partner inquiries found.
+                            </td>
+                          </tr>
+                        ) : (
+                          partnerLeads.map((row, idx) => (
+                            <tr key={row.id || idx}>
+                              <td className="font-bold text-slate-400 text-center">{idx + 1}</td>
+                              <td className="font-semibold text-slate-900">{row.name}</td>
+                              <td className="text-slate-600">{row.email}</td>
+                              <td>
+                                <a
+                                  href={`tel:${row.mobile}`}
+                                  className="text-[#094b57] font-semibold hover:underline no-underline"
+                                >
+                                  {row.mobile}
+                                </a>
+                              </td>
+                              <td className="text-slate-600">{row.country || "India"}</td>
+                              <td className="text-slate-600">{row.city || "Jaipur"}</td>
+                              <td>
+                                <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef7f8] text-[#094b57]">
+                                  {row.product || row.product_interest || "All"}
+                                </span>
+                              </td>
+                              <td className="text-slate-600 text-xs max-w-xs">{row.message}</td>
+                              <td className="text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete("partner", row.id)}
+                                  className="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition border border-rose-200 cursor-pointer"
+                                >
+                                  Delete
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ============================================================== */}
+              {/* TAB 4: LOAN ENQUIRY                                            */}
+              {/* ============================================================== */}
+              {activeTab === "loan" && (
+                <div>
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-5 border-b border-slate-200 mb-5">
+                    <div>
+                      <h1 className="sks-admin-title-h1">Loan Enquiry Details</h1>
+                      <p className="sks-admin-sub-p">
+                        Incoming loan, investment, and advisory enquiry submissions.
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700">
+                      Total: {loanLeads.length}
+                    </span>
+                  </div>
+
+                  <div className="sks-admin-table-wrap">
+                    <table className="sks-admin-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: 55, textAlign: "center" }}>#</th>
+                          <th>Name</th>
+                          <th>Mobile No.</th>
+                          <th>Email</th>
+                          <th>Loan Amount</th>
+                          <th>Loan Type</th>
+                          <th style={{ width: 110, textAlign: "center" }}>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {loanLeads.length === 0 ? (
+                          <tr>
+                            <td colSpan={7} className="text-center py-12 text-slate-400">
+                              No loan inquiries found.
+                            </td>
+                          </tr>
+                        ) : (
+                          loanLeads.map((row, idx) => (
+                            <tr key={row.id || idx}>
+                              <td className="font-bold text-slate-400 text-center">{idx + 1}</td>
+                              <td className="font-semibold text-slate-900">{row.name}</td>
+                              <td>
+                                <a
+                                  href={`tel:${row.phone}`}
+                                  className="text-[#094b57] font-semibold hover:underline no-underline"
+                                >
+                                  {row.phone}
+                                </a>
+                              </td>
+                              <td className="text-slate-600">{row.email || "—"}</td>
+                              <td className="font-bold text-emerald-700">
+                                {row.amount || row.loan_amount || "—"}
+                              </td>
+                              <td>
+                                <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#eef7f8] text-[#094b57]">
+                                  {row.loan_type || row.product_name || "Loan"}
+                                </span>
+                              </td>
+                              <td className="text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete("loan", row.id)}
+                                  className="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition border border-rose-200 cursor-pointer"
+                                >
+                                  Delete
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ============================================================== */}
+              {/* TAB 5: POP UP BANNER                                           */}
+              {/* ============================================================== */}
+              {activeTab === "banner" && (
+                <div>
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-slate-200 mb-5">
+                    <div>
+                      <h1 className="sks-admin-title-h1">POP UP &amp; Slider Images</h1>
+                      <p className="sks-admin-sub-p">
+                        Manage homepage pop-up and slider banner assets.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddBannerModal(true)}
+                      style={{ backgroundColor: "#094b57" }}
+                      className="hover:opacity-95 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition border-none cursor-pointer shadow-sm"
+                    >
+                      <i className="fa fa-plus text-[#e9c787]"></i>
+                      <span>Add POP UP Image</span>
+                    </button>
+                  </div>
+
+                  <div className="sks-admin-table-wrap">
+                    <table className="sks-admin-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width: 55, textAlign: "center" }}>#</th>
+                          <th>Slider Preview &amp; Filename</th>
+                          <th style={{ width: 110, textAlign: "center" }}>Edit</th>
+                          <th style={{ width: 110, textAlign: "center" }}>Delete</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {banners.map((row, idx) => (
+                          <tr key={row.id || idx}>
+                            <td className="font-bold text-slate-400 text-center">{idx + 1}</td>
+                            <td>
                               <img
-                                src={blog.coverImage || "/images/homeloan.avif"}
-                                alt={blog.title}
-                                className="w-16 h-12 object-cover rounded-md border border-slate-200"
+                                src={`/admin/upload_doc/${row.homeslider}`}
+                                alt="Slider"
+                                className="h-20 max-w-[220px] object-cover rounded-lg border border-slate-200 shadow-xs"
                                 onError={(e) => {
-                                  (e.target as HTMLImageElement).src = "/images/homeloan.avif";
+                                  (e.target as HTMLImageElement).src = `/img/${row.homeslider}`;
                                 }}
                               />
-                            </td>
-                            <td className="p-3">
-                              <div className="font-bold text-slate-900 text-sm mb-0.5 line-clamp-1">
-                                {blog.title}
-                              </div>
-                              <div className="flex items-center gap-1.5 text-slate-400 font-mono text-[11px]">
-                                <span>/blogs/{blog.slug}</span>
-                                <Link
-                                  href={`/blogs/${blog.slug}`}
-                                  target="_blank"
-                                  className="text-[#b69455] hover:underline"
-                                  title="Open live article"
-                                >
-                                  <i className="fa fa-arrow-up-right-from-square text-[10px]"></i>
-                                </Link>
-                              </div>
-                            </td>
-                            <td className="p-3">
-                              <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef7f8] text-[#094b57]">
-                                {blog.category}
-                              </span>
-                            </td>
-                            <td className="p-3 text-slate-500 font-medium whitespace-nowrap">
-                              {formatDate(blog.publishedDate)}
-                            </td>
-                            <td className="p-3 text-center">
-                              {blog.featured ? (
-                                <span className="inline-flex items-center gap-1 text-amber-600 font-bold text-[11px] bg-amber-50 px-2 py-0.5 rounded-full">
-                                  <i className="fa fa-star text-[10px]"></i> Yes
-                                </span>
-                              ) : (
-                                <span className="text-slate-300 text-xs">—</span>
-                              )}
-                            </td>
-                            <td className="p-3 text-center">
-                              <div className="flex items-center justify-center gap-1.5">
-                                <Link
-                                  href={`/blogs/${blog.slug}`}
-                                  target="_blank"
-                                  className="p-1.5 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
-                                  title="Preview live"
-                                >
-                                  <i className="fa fa-eye"></i>
-                                </Link>
-                                <button
-                                  type="button"
-                                  onClick={() => handleOpenEditBlog(blog)}
-                                  className="p-1.5 rounded text-blue-600 hover:text-blue-800 hover:bg-blue-50 transition border-none bg-transparent cursor-pointer"
-                                  title="Edit Article"
-                                >
-                                  <i className="fa fa-pen-to-square"></i>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteBlog(blog.slug, blog.title)}
-                                  className="p-1.5 rounded text-red-600 hover:text-red-800 hover:bg-red-50 transition border-none bg-transparent cursor-pointer"
-                                  title="Delete Article"
-                                >
-                                  <i className="fa fa-trash"></i>
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* ============================================================== */}
-            {/* TAB 2: CONTACT DETAILS                                         */}
-            {/* ============================================================== */}
-            {activeTab === "contact" && (
-              <div>
-                <h1 className="text-2xl font-bold text-center mb-2 text-slate-800">
-                  Contact Details
-                </h1>
-                <hr className="mb-6 border-slate-200" />
-
-                <div className="overflow-x-auto">
-                  <table id="customers" className="w-full">
-                    <thead>
-                      <tr>
-                        <th style={{ width: "50px" }}>Id</th>
-                        <th>Firstname</th>
-                        <th>Mobile No.</th>
-                        <th>Email</th>
-                        <th>Address</th>
-                        <th>Message</th>
-                        <th style={{ width: "100px", textAlign: "center" }}>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {contactLeads.length === 0 ? (
-                        <tr>
-                          <td colSpan={7} className="text-center py-6 text-slate-500">
-                            No contact inquiries found.
-                          </td>
-                        </tr>
-                      ) : (
-                        contactLeads.map((row, idx) => (
-                          <tr key={row.id || idx}>
-                            <td className="serial font-semibold text-center">{idx + 1}</td>
-                            <td className="font-medium text-slate-900">{row.name}</td>
-                            <td>
-                              <a
-                                href={`tel:${row.phone}`}
-                                className="text-blue-600 hover:underline"
-                              >
-                                {row.phone}
-                              </a>
-                            </td>
-                            <td>{row.email}</td>
-                            <td>{row.address || "Jaipur"}</td>
-                            <td className="text-slate-600 text-xs">{row.message}</td>
-                            <td className="text-center">
-                              <button
-                                type="button"
-                                onClick={() => handleDelete("contact", row.id)}
-                                className="bg-[#dc3545] hover:bg-[#bb2d3b] text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider transition border-none cursor-pointer"
-                              >
-                                DELETE
-                              </button>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* ============================================================== */}
-            {/* TAB 3: PARTNER LEADS                                           */}
-            {/* ============================================================== */}
-            {activeTab === "partner" && (
-              <div>
-                <h1 className="text-2xl font-bold text-center mb-2 text-slate-800">
-                  Partner with Us Leads
-                </h1>
-                <hr className="mb-6 border-slate-200" />
-
-                <div className="overflow-x-auto">
-                  <table id="customers" className="w-full">
-                    <thead>
-                      <tr>
-                        <th style={{ width: "50px" }}>Id</th>
-                        <th>Firstname</th>
-                        <th>Email</th>
-                        <th>Mobile No.</th>
-                        <th>Country</th>
-                        <th>City</th>
-                        <th>Product</th>
-                        <th>Message</th>
-                        <th style={{ width: "100px", textAlign: "center" }}>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {partnerLeads.length === 0 ? (
-                        <tr>
-                          <td colSpan={9} className="text-center py-6 text-slate-500">
-                            No partner inquiries found.
-                          </td>
-                        </tr>
-                      ) : (
-                        partnerLeads.map((row, idx) => (
-                          <tr key={row.id || idx}>
-                            <td className="serial font-semibold text-center">{idx + 1}</td>
-                            <td className="font-medium text-slate-900">{row.name}</td>
-                            <td>{row.email}</td>
-                            <td>
-                              <a
-                                href={`tel:${row.mobile}`}
-                                className="text-blue-600 hover:underline"
-                              >
-                                {row.mobile}
-                              </a>
-                            </td>
-                            <td>{row.country || "India"}</td>
-                            <td>{row.city || "Jaipur"}</td>
-                            <td>
-                              <span className="font-semibold text-[#083d5d]">
-                                {row.product || row.product_interest || "All"}
-                              </span>
-                            </td>
-                            <td className="text-slate-600 text-xs">{row.message}</td>
-                            <td className="text-center">
-                              <button
-                                type="button"
-                                onClick={() => handleDelete("partner", row.id)}
-                                className="bg-[#dc3545] hover:bg-[#bb2d3b] text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider transition border-none cursor-pointer"
-                              >
-                                DELETE
-                              </button>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* ============================================================== */}
-            {/* TAB 4: LOAN ENQUIRY                                            */}
-            {/* ============================================================== */}
-            {activeTab === "loan" && (
-              <div>
-                <h1 className="text-2xl font-bold text-center mb-2 text-slate-800">
-                  Loan Enquiry Details
-                </h1>
-                <hr className="mb-6 border-slate-200" />
-
-                <div className="overflow-x-auto">
-                  <table id="customers" className="w-full">
-                    <thead>
-                      <tr>
-                        <th style={{ width: "50px" }}>Id</th>
-                        <th>Firstname</th>
-                        <th>Mobile No.</th>
-                        <th>Email</th>
-                        <th>Loan Amount</th>
-                        <th>Loan Type</th>
-                        <th style={{ width: "100px", textAlign: "center" }}>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {loanLeads.length === 0 ? (
-                        <tr>
-                          <td colSpan={7} className="text-center py-6 text-slate-500">
-                            No loan inquiries found.
-                          </td>
-                        </tr>
-                      ) : (
-                        loanLeads.map((row, idx) => (
-                          <tr key={row.id || idx}>
-                            <td className="serial font-semibold text-center">{idx + 1}</td>
-                            <td className="font-medium text-slate-900">{row.name}</td>
-                            <td>
-                              <a
-                                href={`tel:${row.phone}`}
-                                className="text-blue-600 hover:underline"
-                              >
-                                {row.phone}
-                              </a>
-                            </td>
-                            <td>{row.email || "—"}</td>
-                            <td className="font-semibold text-emerald-700">
-                              {row.amount || row.loan_amount || "—"}
-                            </td>
-                            <td>
-                              <span className="bg-[#083d5d]/10 text-[#083d5d] px-2 py-0.5 rounded text-xs font-bold">
-                                {row.loan_type || row.product_name || "Loan"}
+                              <span className="text-xs font-mono text-slate-500 block mt-1.5">
+                                {row.homeslider}
                               </span>
                             </td>
                             <td className="text-center">
                               <button
                                 type="button"
-                                onClick={() => handleDelete("loan", row.id)}
-                                className="bg-[#dc3545] hover:bg-[#bb2d3b] text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider transition border-none cursor-pointer"
+                                onClick={() => alert(`Editing slider: ${row.homeslider}`)}
+                                className="bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition border border-sky-200 cursor-pointer"
                               >
-                                DELETE
+                                Edit
+                              </button>
+                            </td>
+                            <td className="text-center">
+                              <button
+                                type="button"
+                                onClick={() => handleDelete("banner", row.id)}
+                                className="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition border border-rose-200 cursor-pointer"
+                              >
+                                Delete
                               </button>
                             </td>
                           </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
-            )}
-
-            {/* ============================================================== */}
-            {/* TAB 5: POP UP BANNER                                           */}
-            {/* ============================================================== */}
-            {activeTab === "banner" && (
-              <div>
-                <div className="flex justify-between items-center mb-4">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddBannerModal(true)}
-                    className="bg-[#0d6efd] hover:bg-[#0b5ed7] text-white px-4 py-2 rounded font-semibold text-sm transition border-none cursor-pointer"
-                  >
-                    POP UP Image Add
-                  </button>
-                </div>
-
-                <h1 className="text-2xl font-bold text-center mb-2 text-slate-800">
-                  POP UP Image
-                </h1>
-                <hr className="mb-6 border-slate-200" />
-
-                <div className="overflow-x-auto">
-                  <table id="customers" className="w-full">
-                    <thead>
-                      <tr>
-                        <th style={{ width: "50px" }}>Id</th>
-                        <th>Slider</th>
-                        <th style={{ width: "100px", textAlign: "center" }}>Delete</th>
-                        <th style={{ width: "100px", textAlign: "center" }}>Edit</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {banners.map((row, idx) => (
-                        <tr key={row.id || idx}>
-                          <td className="serial font-semibold text-center">{idx + 1}</td>
-                          <td>
-                            <img
-                              src={`/admin/upload_doc/${row.homeslider}`}
-                              alt="Slider"
-                              className="h-20 max-w-[200px] object-cover rounded border border-slate-200"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = `/img/${row.homeslider}`;
-                              }}
-                            />
-                            <span className="text-xs text-slate-500 block mt-1">
-                              {row.homeslider}
-                            </span>
-                          </td>
-                          <td className="text-center">
-                            <button
-                              type="button"
-                              onClick={() => handleDelete("banner", row.id)}
-                              className="bg-[#dc3545] hover:bg-[#bb2d3b] text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider transition border-none cursor-pointer"
-                            >
-                              DELETE
-                            </button>
-                          </td>
-                          <td className="text-center">
-                            <button
-                              type="button"
-                              onClick={() => alert(`Editing slider: ${row.homeslider}`)}
-                              className="bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider transition border-none cursor-pointer"
-                            >
-                              EDIT
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </main>
       </div>
