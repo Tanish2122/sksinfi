@@ -102,7 +102,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "INVESTMENT",
     href: "/investment",
-    dropdownWidth: "305px",
+    dropdownWidth: "325px",
     subtitle: "Wealth Creation & Portfolio Management",
     children: [
       { label: "Why Investment", href: "/why_investment" },
@@ -652,7 +652,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                       >
                         <div
                           style={{
-                            width: item.dropdownWidth || (isTwoCols ? "560px" : "300px"),
+                            width: item.dropdownWidth || (isTwoCols ? "560px" : "325px"),
                             boxShadow: "0 24px 54px -10px rgba(0, 56, 64, 0.22), 0 4px 14px rgba(0, 0, 0, 0.06)"
                           }}
                           className="bg-white rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#b69455] overflow-hidden"
@@ -732,18 +732,45 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                           </div>
 
                           {/* Dropdown Footer Link */}
-                          <div className="px-5 py-3 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span className="text-slate-500 font-medium">
+                          <div
+                            style={{
+                              padding: "12px 18px",
+                              backgroundColor: "#f8fafc",
+                              borderTop: "1px solid #e2e8f0",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              gap: "12px"
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontSize: "12px",
+                                fontWeight: 500,
+                                color: "#475569"
+                              }}
+                            >
                               Need personalized advisory?
                             </span>
                             <Link
                               href={item.href}
                               onClick={() => setActiveDropdown(null)}
-                              style={{ color: "#004B50", textDecoration: "none" }}
-                              className="hover:text-[#b69455] font-bold inline-flex items-center gap-1.5 transition-colors"
+                              style={{
+                                background: "linear-gradient(135deg, #094b57 0%, #0d6676 100%)",
+                                color: "#ffffff",
+                                textDecoration: "none",
+                                padding: "6px 14px",
+                                borderRadius: "9999px",
+                                fontSize: "11.5px",
+                                fontWeight: 700,
+                                letterSpacing: "0.02em",
+                                boxShadow: "0 3px 10px rgba(9, 75, 87, 0.22)",
+                                whiteSpace: "nowrap"
+                              }}
+                              className="inline-flex items-center gap-1.5 hover:brightness-110 active:scale-95 transition-all shrink-0"
                             >
                               <span>Explore All</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              <ArrowRight className="w-3.5 h-3.5 text-[#e9c787]" />
                             </Link>
                           </div>
                         </div>
