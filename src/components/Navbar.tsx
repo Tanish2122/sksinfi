@@ -36,7 +36,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "MSME",
     href: "/msme",
     columns: 2,
-    dropdownWidth: "540px",
+    dropdownWidth: "580px",
     subtitle: "MSME Capital & Growth Solutions",
     bannerBadge: "Strategic Advisory",
     children: [
@@ -69,7 +69,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "LOAN",
     href: "/loan",
     columns: 2,
-    dropdownWidth: "520px",
+    dropdownWidth: "565px",
     subtitle: "Loan (Associated with 95+ Banks)",
     children: [
       { label: "SKSINFI & Loan", href: "/loan" },
@@ -102,7 +102,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "INVESTMENT",
     href: "/investment",
-    dropdownWidth: "285px",
+    dropdownWidth: "305px",
     subtitle: "Wealth Creation & Portfolio Management",
     children: [
       { label: "Why Investment", href: "/why_investment" },
@@ -119,7 +119,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "INSURANCE",
     href: "/insurance",
     columns: 2,
-    dropdownWidth: "525px",
+    dropdownWidth: "560px",
     subtitle: "Comprehensive Risk Protection",
     children: [
       { label: "Why Insurance", href: "/why_insurance" },
@@ -138,7 +138,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "Tax & Compliances",
     href: "/accountstax",
     columns: 2,
-    dropdownWidth: "525px",
+    dropdownWidth: "560px",
     dropdownAlign: "right",
     subtitle: "Tax Planning, Corporate Setup & Compliances",
     children: [
@@ -565,7 +565,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
 
             {/* Desktop Navigation Links (Evenly distributed with generous spacing) */}
             <nav
-              className="sks-desktop-nav hidden xl:flex items-center justify-between flex-1 gap-1 xl:gap-1.5 2xl:gap-3.5 flex-nowrap pl-1"
+              className="sks-desktop-nav hidden xl:flex items-center justify-between flex-1 gap-2 xl:gap-2.5 2xl:gap-4 flex-nowrap pl-2"
               style={{
                 alignItems: "center",
                 flexWrap: "nowrap"
@@ -618,7 +618,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                         fontSize: "12.5px",
                         letterSpacing: "0.02em",
                         fontWeight: 600,
-                        padding: "4px 4px"
+                        padding: "6px 6px"
                       }}
                       className="sks-main-nav-link relative inline-flex items-center gap-1 uppercase hover:text-[#b7832f] transition-colors duration-150"
                     >
@@ -640,26 +640,27 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                         style={{
                           position: "absolute",
                           top: "100%",
-                          left: item.dropdownAlign === "right" ? "auto" : (isTwoCols ? "-60px" : "-10px"),
-                          right: item.dropdownAlign === "right" ? "-15px" : "auto",
-                          paddingTop: "6px",
+                          left: item.dropdownAlign === "right" ? "auto" : (isTwoCols ? "-70px" : "-12px"),
+                          right: item.dropdownAlign === "right" ? "-8px" : "auto",
+                          paddingTop: "16px",
                           zIndex: 9999
                         }}
                         className={`transition-all duration-200 ${
                           isOpen
                             ? "opacity-100 visible translate-y-0 pointer-events-auto"
-                            : "opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
+                            : "opacity-0 invisible translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
                         }`}
                       >
                         <div
                           style={{
-                            width: item.dropdownWidth || (isTwoCols ? "510px" : "265px")
+                            width: item.dropdownWidth || (isTwoCols ? "560px" : "300px"),
+                            boxShadow: "0 24px 54px -10px rgba(0, 56, 64, 0.22), 0 4px 14px rgba(0, 0, 0, 0.06)"
                           }}
-                          className="bg-white rounded-2xl border border-gray-100 border-t-2 border-t-[#b69455] shadow-[0_20px_45px_-8px_rgba(0,75,80,0.18),0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden"
+                          className="bg-white rounded-2xl border border-slate-200/80 border-t-[3px] border-t-[#b69455] overflow-hidden"
                         >
                           {/* Dropdown Header Banner */}
-                          <div className="px-4 py-2 bg-gradient-to-r from-[#004B50]/[0.04] to-transparent border-b border-gray-100 flex items-center justify-between">
-                            <span className="text-[10px] font-bold text-[#004B50] uppercase tracking-wider">
+                          <div className="px-5 py-3 bg-gradient-to-r from-[#004B50]/[0.06] via-[#004B50]/[0.02] to-transparent border-b border-slate-100 flex items-center justify-between gap-3">
+                            <span className="text-[11px] font-bold text-[#004B50] uppercase tracking-wider">
                               {item.label === "LOAN" ? (
                                 <>
                                   LOAN <span className="text-[#b69455] font-semibold">(ASSOCIATED WITH 95+ BANKS)</span>
@@ -669,18 +670,29 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                               )}
                             </span>
                             {isTwoCols && item.bannerBadge && (
-                              <span className="text-[10px] font-bold text-[#b69455] uppercase tracking-wider">
+                              <span className="text-[10.5px] font-bold text-[#b69455] uppercase tracking-wider shrink-0">
                                 {item.bannerBadge}
                               </span>
                             )}
                           </div>
 
-                          {/* Dropdown Grid/List */}
+                          {/* Dropdown Grid/List (Generous spacing & breathing room) */}
                           <div
-                            className={
+                            style={
                               isTwoCols
-                                ? "grid grid-cols-2 gap-1 p-2.5"
-                                : "flex flex-col gap-0.5 p-2"
+                                ? {
+                                    display: "grid",
+                                    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                                    columnGap: "14px",
+                                    rowGap: "8px",
+                                    padding: "16px"
+                                  }
+                                : {
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    gap: "6px",
+                                    padding: "14px"
+                                  }
                             }
                           >
                             {item.children!.map((sub) => {
@@ -691,44 +703,48 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                                   href={sub.href}
                                   onClick={() => setActiveDropdown(null)}
                                   style={{
-                                    color: isSubActive ? "#b69455" : "#334155",
-                                    textDecoration: "none"
+                                    color: isSubActive ? "#9a7432" : "#1e293b",
+                                    textDecoration: "none",
+                                    padding: "10px 14px",
+                                    borderRadius: "11px",
+                                    fontSize: "13px",
+                                    lineHeight: "1.35"
                                   }}
-                                  className={`group/sub px-3 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center justify-between ${
+                                  className={`group/sub font-medium transition-all flex items-center justify-between border ${
                                     isSubActive
-                                      ? "bg-[#faf1e0] font-semibold"
-                                      : "hover:text-[#004B50] hover:bg-[#f1f7f8]"
+                                      ? "bg-[#faf1e0] border-[#e9c787]/60 font-semibold"
+                                      : "border-transparent hover:border-[#004B50]/10 hover:text-[#004B50] hover:bg-[#f1f7f8]"
                                   }`}
                                 >
-                                  <div className="flex items-center gap-2 truncate">
+                                  <div className="flex items-center gap-2.5 min-w-0">
                                     <span
-                                      className={`w-1.5 h-1.5 rounded-full transition-all shrink-0 ${
+                                      className={`w-2 h-2 rounded-full transition-all shrink-0 ${
                                         isSubActive
-                                          ? "bg-[#b69455] scale-125"
-                                          : "bg-[#b69455]/70 group-hover/sub:bg-[#004B50] group-hover/sub:scale-125"
+                                          ? "bg-[#b69455] scale-110"
+                                          : "bg-[#b69455]/75 group-hover/sub:bg-[#004B50] group-hover/sub:scale-110"
                                       }`}
                                     />
                                     <span className="truncate">{sub.label}</span>
                                   </div>
-                                  <ChevronRight className="w-3.5 h-3.5 text-[#b69455] opacity-0 -translate-x-1 group-hover/sub:opacity-100 group-hover/sub:translate-x-0 transition-all shrink-0" />
+                                  <ChevronRight className="w-3.5 h-3.5 text-[#b69455] opacity-0 -translate-x-1 group-hover/sub:opacity-100 group-hover/sub:translate-x-0 transition-all shrink-0 ml-2" />
                                 </Link>
                               );
                             })}
                           </div>
 
                           {/* Dropdown Footer Link */}
-                          <div className="px-4 py-2 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between text-[11px]">
-                            <span className="text-gray-500 font-medium">
+                          <div className="px-5 py-3 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span className="text-slate-500 font-medium">
                               Need personalized advisory?
                             </span>
                             <Link
                               href={item.href}
                               onClick={() => setActiveDropdown(null)}
                               style={{ color: "#004B50", textDecoration: "none" }}
-                              className="hover:text-[#b69455] font-bold inline-flex items-center gap-1 transition-colors"
+                              className="hover:text-[#b69455] font-bold inline-flex items-center gap-1.5 transition-colors"
                             >
-                              <span>Explore</span>
-                              <ArrowRight className="w-3 h-3" />
+                              <span>Explore All</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                           </div>
                         </div>
