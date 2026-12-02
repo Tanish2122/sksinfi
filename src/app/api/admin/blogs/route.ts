@@ -4,6 +4,7 @@ import path from "path";
 import os from "os";
 import { BlogPost, BLOGS_DATA } from "@/data/blogsData";
 import { supabase, supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
+import { requireAdminAuth } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -148,6 +149,9 @@ export async function GET() {
 
 // POST: Create, Update, or Restore blogs
 export async function POST(req: NextRequest) {
+  const auth = requireAdminAuth(req);
+  if (auth.response) return auth.response;
+
   try {
     const body = await req.json();
 
@@ -353,6 +357,9 @@ export async function POST(req: NextRequest) {
 
 // DELETE: Delete a blog post by slug
 export async function DELETE(req: NextRequest) {
+  const auth = requireAdminAuth(req);
+  if (auth.response) return auth.response;
+
   try {
     const { searchParams } = new URL(req.url);
     let slug = searchParams.get("slug");

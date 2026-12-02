@@ -2,10 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import { supabase, supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
+import { requireAdminAuth } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  const auth = requireAdminAuth(req);
+  if (auth.response) return auth.response;
+
   try {
     const contentType = req.headers.get("content-type") || "";
     let fileBuffer: Buffer | null = null;
