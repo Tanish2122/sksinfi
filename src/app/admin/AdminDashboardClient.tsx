@@ -1166,6 +1166,148 @@ export default function AdminDashboardClient({
           padding: 13px 14px;
           vertical-align: middle;
         }
+        .sks-modal-card {
+          background: #ffffff;
+          border-radius: 20px;
+          max-width: 900px;
+          width: 100%;
+          max-height: 92vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: 0 28px 65px rgba(2, 22, 27, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.14);
+          overflow: hidden;
+          font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .sks-modal-header {
+          background: linear-gradient(135deg, #06353e 0%, #094b57 62%, #0b5c6b 100%);
+          padding: 18px 26px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 3px solid #b69455;
+          flex-shrink: 0;
+        }
+        .sks-modal-title {
+          font-size: 17px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.04em !important;
+          color: #ffffff !important;
+          text-transform: uppercase;
+          margin: 0 !important;
+          line-height: 1.25 !important;
+        }
+        .sks-modal-subtitle {
+          margin: 3px 0 0 !important;
+          font-size: 12px !important;
+          color: #f3dfb8 !important;
+          line-height: 1.3 !important;
+        }
+        .sks-modal-close {
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          color: #ffffff;
+          font-size: 16px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.15s ease;
+        }
+        .sks-modal-close:hover {
+          background: rgba(255, 255, 255, 0.24);
+        }
+        .sks-modal-label {
+          display: block;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.07em;
+          color: #094b57;
+          text-transform: uppercase;
+          margin-bottom: 7px;
+        }
+        .sks-modal-card input.sks-modal-input[type="text"] {
+          width: 100% !important;
+          height: 46px !important;
+          min-height: 46px !important;
+          background-color: #f8fafc !important;
+          border: 1.5px solid #cbd5e1 !important;
+          border-radius: 11px !important;
+          padding: 0 14px !important;
+          font-size: 13.5px !important;
+          font-weight: 500 !important;
+          color: #0f172a !important;
+          box-shadow: none !important;
+          outline: none !important;
+          transition: all 0.16s ease !important;
+        }
+        .sks-modal-card input.sks-modal-input[type="text"]:focus,
+        .sks-modal-card textarea.sks-modal-textarea:focus {
+          background-color: #ffffff !important;
+          border-color: #094b57 !important;
+          box-shadow: 0 0 0 3px rgba(9, 75, 87, 0.13) !important;
+        }
+        .sks-modal-card textarea.sks-modal-textarea {
+          width: 100% !important;
+          background-color: #f8fafc !important;
+          border: 1.5px solid #cbd5e1 !important;
+          border-radius: 11px !important;
+          padding: 12px 14px !important;
+          font-size: 13.5px !important;
+          font-weight: 500 !important;
+          color: #0f172a !important;
+          box-shadow: none !important;
+          outline: none !important;
+          line-height: 1.5 !important;
+          min-height: 70px !important;
+          resize: vertical !important;
+        }
+        .sks-slug-box {
+          display: flex;
+          align-items: stretch;
+          height: 46px;
+          background: #f8fafc;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 11px;
+          overflow: hidden;
+          transition: all 0.16s ease;
+        }
+        .sks-slug-box:focus-within {
+          background: #ffffff;
+          border-color: #094b57;
+          box-shadow: 0 0 0 3px rgba(9, 75, 87, 0.13);
+        }
+        .sks-slug-prefix {
+          display: inline-flex;
+          align-items: center;
+          padding: 0 13px;
+          background: #eef7f8;
+          border-right: 1px solid #cbd5e1;
+          color: #094b57;
+          font-size: 12.5px;
+          font-weight: 700;
+          font-family: monospace;
+          user-select: none;
+          flex-shrink: 0;
+        }
+        .sks-modal-card .sks-slug-box input.sks-slug-input[type="text"] {
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          height: 100% !important;
+          min-height: 0 !important;
+          border: none !important;
+          border-radius: 0 !important;
+          background: transparent !important;
+          box-shadow: none !important;
+          padding: 0 14px !important;
+          font-size: 13px !important;
+          font-family: monospace !important;
+          font-weight: 600 !important;
+          color: #0f172a !important;
+        }
       `}</style>
 
       {/* Toast Notification */}
@@ -2083,62 +2225,22 @@ export default function AdminDashboardClient({
             backdropFilter: "blur(4px)"
           }}
         >
-          <div
-            style={{
-              backgroundColor: "#ffffff",
-              borderRadius: "16px",
-              maxWidth: "880px",
-              width: "100%",
-              maxHeight: "92vh",
-              display: "flex",
-              flexDirection: "column",
-              boxShadow: "0 20px 40px -15px rgba(0, 0, 0, 0.15)",
-              overflow: "hidden",
-              border: "1px solid #edf2f7",
-              fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-            }}
-          >
-            {/* Modal Header (Clean White Header matching reference) */}
-            <div
-              style={{
-                backgroundColor: "#ffffff",
-                padding: "20px 28px 16px 28px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderBottom: "1px solid #f1f5f9",
-                flexShrink: 0
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: "17px",
-                  fontWeight: "800",
-                  letterSpacing: "0.02em",
-                  color: "#1e293b",
-                  textTransform: "uppercase",
-                  margin: 0,
-                  fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-                }}
-              >
-                {editingBlog ? "EDIT ARTICLE" : "CREATE NEW ARTICLE"}
-              </h2>
+          <div className="sks-modal-card">
+            {/* Branded SKS INFI Modal Header */}
+            <div className="sks-modal-header">
+              <div>
+                <h2 className="sks-modal-title">
+                  {editingBlog ? "Edit Financial Article" : "Create New Article"}
+                </h2>
+                <p className="sks-modal-subtitle">
+                  Compose rich content, configure SEO metadata, and publish directly to /blogs
+                </p>
+              </div>
 
               <button
                 type="button"
                 onClick={() => setShowBlogModal(false)}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "#94a3b8",
-                  fontSize: "20px",
-                  cursor: "pointer",
-                  padding: "4px 8px",
-                  lineHeight: 1,
-                  transition: "color 0.15s ease"
-                }}
-                onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = "#475569")}
-                onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = "#94a3b8")}
+                className="sks-modal-close"
                 title="Close"
               >
                 ✕
@@ -2146,15 +2248,13 @@ export default function AdminDashboardClient({
             </div>
 
             {/* Modal Body */}
-            <div style={{ padding: "24px 28px", overflowY: "auto", flex: 1, backgroundColor: "#ffffff" }}>
+            <div style={{ padding: "24px 26px", overflowY: "auto", flex: 1, backgroundColor: "#ffffff" }}>
               {blogModalTab === "edit" ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                   {/* Row 1: ARTICLE TITLE & CATEGORY */}
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "18px" }}>
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#8898aa", textTransform: "uppercase", marginBottom: "8px" }}>
-                        ARTICLE TITLE
-                      </label>
+                      <label className="sks-modal-label">Article Title</label>
                       <input
                         type="text"
                         placeholder="Enter catchy title..."
@@ -2173,42 +2273,20 @@ export default function AdminDashboardClient({
                                 : prev.slug
                           }));
                         }}
-                        style={{
-                          width: "100%",
-                          backgroundColor: "#f4f6f8",
-                          border: "1px solid #edf2f7",
-                          borderRadius: "12px",
-                          padding: "13px 16px",
-                          fontSize: "14px",
-                          color: "#1e293b",
-                          outline: "none",
-                          transition: "all 0.15s ease"
-                        }}
+                        className="sks-modal-input"
                         required
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#8898aa", textTransform: "uppercase", marginBottom: "8px" }}>
-                        CATEGORY
-                      </label>
+                      <label className="sks-modal-label">Category</label>
                       <input
                         type="text"
                         list="cat-suggestions"
-                        placeholder="e.g. Health Tips"
+                        placeholder="e.g. Loans, Investments, Taxation"
                         value={blogForm.category}
                         onChange={(e) => setBlogForm((prev) => ({ ...prev, category: e.target.value }))}
-                        style={{
-                          width: "100%",
-                          backgroundColor: "#f4f6f8",
-                          border: "1px solid #edf2f7",
-                          borderRadius: "12px",
-                          padding: "13px 16px",
-                          fontSize: "14px",
-                          color: "#1e293b",
-                          outline: "none",
-                          transition: "all 0.15s ease"
-                        }}
+                        className="sks-modal-input"
                       />
                       <datalist id="cat-suggestions">
                         <option value="Loans" />
@@ -2223,35 +2301,19 @@ export default function AdminDashboardClient({
 
                   {/* Row 2: EXCERPT (SHORT SUMMARY) */}
                   <div>
-                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#8898aa", textTransform: "uppercase", marginBottom: "8px" }}>
-                      EXCERPT (SHORT SUMMARY)
-                    </label>
+                    <label className="sks-modal-label">Excerpt (Short Summary)</label>
                     <textarea
                       rows={2}
                       placeholder="A brief summary for the blog list..."
                       value={blogForm.excerpt}
                       onChange={(e) => setBlogForm((prev) => ({ ...prev, excerpt: e.target.value }))}
-                      style={{
-                        width: "100%",
-                        backgroundColor: "#f4f6f8",
-                        border: "1px solid #edf2f7",
-                        borderRadius: "12px",
-                        padding: "12px 16px",
-                        fontSize: "14px",
-                        color: "#1e293b",
-                        outline: "none",
-                        lineHeight: "1.5",
-                        minHeight: "56px",
-                        resize: "vertical"
-                      }}
+                      className="sks-modal-textarea"
                     />
                   </div>
 
                   {/* Row 3: CONTENT (RICH TEXT) */}
                   <div>
-                    <label style={{ display: "block", fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#8898aa", textTransform: "uppercase", marginBottom: "8px" }}>
-                      CONTENT (RICH TEXT)
-                    </label>
+                    <label className="sks-modal-label">Content (Rich Text)</label>
 
                     {/* Rich Editor Outer Card (Matching User Screenshot) */}
                     <div
@@ -3168,44 +3230,42 @@ export default function AdminDashboardClient({
                         />
                       )}
 
-                      {/* Status Bar (Matching Screenshot) */}
+                      {/* Status Bar */}
                       <div
                         style={{
-                          backgroundColor: "#f4f6f8",
-                          borderTop: "1px solid #f1f5f9",
-                          padding: "8px 14px",
+                          backgroundColor: "#eef7f8",
+                          borderTop: "1px solid #d5e8eb",
+                          padding: "9px 14px",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
+                          flexWrap: "wrap",
+                          gap: "8px",
                           fontSize: "11px",
-                          color: "#94a3b8"
+                          color: "#094b57"
                         }}
                       >
                         <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: "700", letterSpacing: "0.05em" }}>
-                          <span>T</span>
-                          <span>RICH EDITOR ACTIVE</span>
+                          <span style={{ background: "#094b57", color: "#fff", width: 18, height: 18, borderRadius: 5, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 10 }}>T</span>
+                          <span>{editorMode === "rich" ? "RICH EDITOR ACTIVE" : "HTML SOURCE MODE"}</span>
                         </div>
-                        <div>Note: Justification support is enabled for paragraphs and lists.</div>
+                        <div style={{ color: "#475569" }}>Tip: Paste formatted text or drag &amp; drop images directly into the editor.</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Additional Metadata Section: URL Slug & Cover Image */}
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px", paddingTop: "10px", borderTop: "1px solid #f1f5f9" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px", paddingTop: "14px", borderTop: "1px solid #e2e8f0" }}>
                     <div>
-                      <label style={{ display: "block", fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#8898aa", textTransform: "uppercase", marginBottom: "8px" }}>
-                        URL SLUG
-                      </label>
-                      <div style={{ display: "flex", alignItems: "center" }}>
-                        <span style={{ backgroundColor: "#f1f5f9", border: "1px solid #edf2f7", borderRight: "none", borderRadius: "12px 0 0 12px", padding: "12px 14px", fontSize: "13px", color: "#64748b", fontFamily: "monospace", userSelect: "none" }}>
-                          /blogs/
-                        </span>
+                      <label className="sks-modal-label">URL Slug</label>
+                      <div className="sks-slug-box">
+                        <span className="sks-slug-prefix">/blogs/</span>
                         <input
                           type="text"
                           placeholder="auto-generated-slug"
                           value={blogForm.slug}
                           onChange={(e) => setBlogForm((prev) => ({ ...prev, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-") }))}
-                          style={{ width: "100%", backgroundColor: "#f4f6f8", border: "1px solid #edf2f7", borderRadius: "0 12px 12px 0", padding: "12px 16px", fontSize: "13px", fontFamily: "monospace", color: "#1e293b", outline: "none" }}
+                          className="sks-slug-input"
                         />
                       </div>
                     </div>
@@ -3220,9 +3280,9 @@ export default function AdminDashboardClient({
                         style={{ display: "none" }}
                       />
 
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                        <label style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#8898aa", textTransform: "uppercase" }}>
-                          COVER IMAGE
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "7px" }}>
+                        <label className="sks-modal-label" style={{ marginBottom: 0 }}>
+                          Cover Image
                         </label>
                         <button
                           type="button"
@@ -3233,14 +3293,14 @@ export default function AdminDashboardClient({
                             color: "#ffffff",
                             border: "none",
                             borderRadius: "8px",
-                            padding: "6px 14px",
-                            fontSize: "12px",
+                            padding: "6px 13px",
+                            fontSize: "11.5px",
                             fontWeight: "700",
                             cursor: uploadingCover ? "not-allowed" : "pointer",
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "6px",
-                            boxShadow: "0 2px 5px rgba(9, 75, 87, 0.2)",
+                            boxShadow: "0 2px 6px rgba(9, 75, 87, 0.22)",
                             transition: "all 0.2s"
                           }}
                         >
@@ -3251,20 +3311,21 @@ export default function AdminDashboardClient({
                             </>
                           ) : (
                             <>
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e9c787" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                               <span>Upload Image</span>
                             </>
                           )}
                         </button>
                       </div>
 
-                      <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                      <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
                         <input
                           type="text"
                           placeholder="Or enter image URL (e.g. /images/homeloan.avif)"
                           value={blogForm.coverImage}
                           onChange={(e) => setBlogForm((prev) => ({ ...prev, coverImage: e.target.value }))}
-                          style={{ flex: 1, backgroundColor: "#f4f6f8", border: "1px solid #edf2f7", borderRadius: "12px", padding: "12px 16px", fontSize: "13px", color: "#1e293b", outline: "none" }}
+                          className="sks-modal-input"
+                          style={{ flex: 1 }}
                         />
                         {blogForm.coverImage && (
                           <div style={{ position: "relative", flexShrink: 0, display: "flex", alignItems: "center", gap: "6px" }}>
@@ -3276,7 +3337,7 @@ export default function AdminDashboardClient({
                               <img
                                 src={blogForm.coverImage}
                                 alt="Cover Preview"
-                                style={{ width: "54px", height: "42px", objectFit: "cover", borderRadius: "8px", border: "2px solid #094b57" }}
+                                style={{ width: "54px", height: "44px", objectFit: "cover", borderRadius: "9px", border: "2px solid #b69455" }}
                                 onError={(e) => { (e.target as HTMLImageElement).src = "/images/homeloan.avif"; }}
                               />
                             </div>
@@ -3293,8 +3354,8 @@ export default function AdminDashboardClient({
                       </div>
 
                       {/* Presets */}
-                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px", marginTop: "8px" }}>
-                        <span style={{ fontSize: "11px", color: "#94a3b8" }}>Presets:</span>
+                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px", marginTop: "10px" }}>
+                        <span style={{ fontSize: "11px", fontWeight: 600, color: "#64748b" }}>Presets:</span>
                         {PRESET_COVERS.map((preset) => (
                           <button
                             key={preset.url}
@@ -3302,10 +3363,10 @@ export default function AdminDashboardClient({
                             onClick={() => setBlogForm((prev) => ({ ...prev, coverImage: preset.url }))}
                             style={{
                               backgroundColor: blogForm.coverImage === preset.url ? "#094b57" : "#f1f5f9",
-                              color: blogForm.coverImage === preset.url ? "#ffffff" : "#475569",
-                              border: "none",
-                              padding: "3px 8px",
-                              borderRadius: "6px",
+                              color: blogForm.coverImage === preset.url ? "#ffffff" : "#334155",
+                              border: blogForm.coverImage === preset.url ? "1px solid #094b57" : "1px solid #e2e8f0",
+                              padding: "4px 9px",
+                              borderRadius: "7px",
                               fontSize: "11px",
                               fontWeight: "600",
                               cursor: "pointer"
@@ -3319,15 +3380,15 @@ export default function AdminDashboardClient({
                   </div>
 
                   {/* SEO & Search Engine Meta Tags Card */}
-                  <div style={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "18px 20px" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "14px", paddingBottom: "10px", borderBottom: "1px solid #e2e8f0" }}>
+                  <div style={{ backgroundColor: "#f8fafc", border: "1.5px solid #e2e8f0", borderRadius: "14px", padding: "18px 20px" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "14px", paddingBottom: "10px", borderBottom: "1px solid #e2e8f0" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                         <span style={{ fontSize: "16px" }}>🔍</span>
                         <span style={{ fontSize: "12px", fontWeight: "800", letterSpacing: "0.05em", color: "#094b57", textTransform: "uppercase" }}>
-                          SEO & Search Engine Meta Tags
+                          SEO &amp; Search Engine Meta Tags
                         </span>
                       </div>
-                      <span style={{ fontSize: "11px", color: "#64748b" }}>
+                      <span style={{ fontSize: "11px", color: "#64748b", fontWeight: 500 }}>
                         Optimizes your Google ranking and search snippet
                       </span>
                     </div>
@@ -3336,7 +3397,7 @@ export default function AdminDashboardClient({
                       {/* Meta Title */}
                       <div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                          <label style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#475569", textTransform: "uppercase" }}>
+                          <label className="sks-modal-label" style={{ marginBottom: 0 }}>
                             Meta Title (Page Title Tag)
                           </label>
                           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -3349,7 +3410,7 @@ export default function AdminDashboardClient({
                                   setBlogForm((prev) => ({ ...prev, metaTitle: withBrand }));
                                 }
                               }}
-                              style={{ background: "none", border: "none", color: "#094b57", fontSize: "11px", fontWeight: "700", cursor: "pointer", textDecoration: "underline" }}
+                              style={{ background: "#eef7f8", border: "1px solid #cbe3e7", borderRadius: "6px", padding: "3px 8px", color: "#094b57", fontSize: "11px", fontWeight: "700", cursor: "pointer" }}
                             >
                               ✨ Auto-fill from Title
                             </button>
@@ -3363,14 +3424,15 @@ export default function AdminDashboardClient({
                           placeholder={blogForm.title ? `${blogForm.title} | SKS INFI` : "e.g. Best Home Loan Interest Rates in Jaipur (2025) | SKS INFI"}
                           value={blogForm.metaTitle}
                           onChange={(e) => setBlogForm((prev) => ({ ...prev, metaTitle: e.target.value }))}
-                          style={{ width: "100%", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "10px 14px", fontSize: "13px", color: "#1e293b", outline: "none" }}
+                          className="sks-modal-input"
+                          style={{ backgroundColor: "#ffffff" }}
                         />
                       </div>
 
                       {/* Meta Description */}
                       <div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                          <label style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.05em", color: "#475569", textTransform: "uppercase" }}>
+                          <label className="sks-modal-label" style={{ marginBottom: 0 }}>
                             Meta Description (Google Snippet)
                           </label>
                           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -3381,7 +3443,7 @@ export default function AdminDashboardClient({
                                   setBlogForm((prev) => ({ ...prev, metaDescription: blogForm.excerpt.trim() }));
                                 }
                               }}
-                              style={{ background: "none", border: "none", color: "#094b57", fontSize: "11px", fontWeight: "700", cursor: "pointer", textDecoration: "underline" }}
+                              style={{ background: "#eef7f8", border: "1px solid #cbe3e7", borderRadius: "6px", padding: "3px 8px", color: "#094b57", fontSize: "11px", fontWeight: "700", cursor: "pointer" }}
                             >
                               ✨ Auto-fill from Excerpt
                             </button>
@@ -3395,7 +3457,8 @@ export default function AdminDashboardClient({
                           placeholder={blogForm.excerpt || "Enter an engaging 140-160 character summary that entices users to click on search engines..."}
                           value={blogForm.metaDescription}
                           onChange={(e) => setBlogForm((prev) => ({ ...prev, metaDescription: e.target.value }))}
-                          style={{ width: "100%", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "10px 14px", fontSize: "13px", color: "#1e293b", outline: "none", resize: "vertical" }}
+                          className="sks-modal-textarea"
+                          style={{ backgroundColor: "#ffffff" }}
                         />
                       </div>
 
@@ -3418,8 +3481,8 @@ export default function AdminDashboardClient({
                   </div>
 
                   {/* Featured Article Row */}
-                  <div style={{ paddingTop: "14px", borderTop: "1px solid #f1f5f9" }}>
-                    <label style={{ display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", fontSize: "13px", fontWeight: "600", color: "#1e293b", padding: "10px 16px", backgroundColor: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
+                  <div style={{ paddingTop: "10px" }}>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", fontSize: "13px", fontWeight: "600", color: "#094b57", padding: "11px 16px", backgroundColor: "#fefaf0", borderRadius: "11px", border: "1.5px solid #e9c787" }}>
                       <input
                         type="checkbox"
                         checked={blogForm.featured}
@@ -3491,12 +3554,14 @@ export default function AdminDashboardClient({
             {/* Modal Footer */}
             <div
               style={{
-                backgroundColor: "#ffffff",
-                borderTop: "1px solid #f1f5f9",
-                padding: "16px 28px",
+                backgroundColor: "#f8fafc",
+                borderTop: "1px solid #e2e8f0",
+                padding: "16px 26px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "12px",
                 flexShrink: 0
               }}
             >
@@ -3510,10 +3575,12 @@ export default function AdminDashboardClient({
                   setBlogModalTab(blogModalTab === "edit" ? "preview" : "edit");
                 }}
                 style={{
-                  background: "none",
-                  border: "none",
+                  background: "#eef7f8",
+                  border: "1px solid #cbe3e7",
+                  borderRadius: "10px",
+                  padding: "9px 14px",
                   fontSize: "12.5px",
-                  fontWeight: "600",
+                  fontWeight: "700",
                   color: "#094b57",
                   cursor: "pointer",
                   display: "flex",
@@ -3531,11 +3598,11 @@ export default function AdminDashboardClient({
                   onClick={() => setShowBlogModal(false)}
                   style={{
                     padding: "10px 20px",
-                    border: "1px solid #e2e8f0",
+                    border: "1px solid #cbd5e1",
                     borderRadius: "10px",
                     fontSize: "13px",
                     fontWeight: "600",
-                    color: "#64748b",
+                    color: "#475569",
                     backgroundColor: "#ffffff",
                     cursor: "pointer",
                     transition: "all 0.15s ease"
@@ -3550,7 +3617,7 @@ export default function AdminDashboardClient({
                   disabled={blogSaving}
                   style={{
                     padding: "10px 24px",
-                    backgroundColor: "#094b57",
+                    background: "linear-gradient(135deg, #094b57 0%, #0d6878 100%)",
                     color: "#ffffff",
                     borderRadius: "10px",
                     border: "none",
@@ -3561,7 +3628,7 @@ export default function AdminDashboardClient({
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",
-                    boxShadow: "0 2px 4px rgba(9, 75, 87, 0.2)",
+                    boxShadow: "0 6px 16px rgba(9, 75, 87, 0.28)",
                     transition: "all 0.15s ease"
                   }}
                 >
@@ -3587,12 +3654,21 @@ export default function AdminDashboardClient({
       {/* ADD BANNER MODAL                                                     */}
       {/* ==================================================================== */}
       {showAddBannerModal && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-2xl">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Add POP UP Image</h3>
-            <form onSubmit={handleAddBanner}>
-              <div className="mb-4">
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl overflow-hidden max-w-md w-full shadow-2xl border border-slate-200">
+            <div style={{ background: "linear-gradient(135deg, #06353e 0%, #094b57 100%)", borderBottom: "3px solid #b69455" }} className="px-6 py-4 flex items-center justify-between">
+              <h3 className="text-base font-bold text-white m-0">Add POP UP Image</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddBannerModal(false)}
+                className="text-white/80 hover:text-white bg-transparent border-none cursor-pointer text-base"
+              >
+                ✕
+              </button>
+            </div>
+            <form onSubmit={handleAddBanner} className="p-6">
+              <div className="mb-5">
+                <label className="block text-xs font-bold text-[#094b57] uppercase mb-2 tracking-wider">
                   Image File Name or Path (in admin/upload_doc)
                 </label>
                 <input
@@ -3600,22 +3676,23 @@ export default function AdminDashboardClient({
                   placeholder="e.g. homeloan (1).jpg or mortageloan.jpg"
                   value={newBannerName}
                   onChange={(e) => setNewBannerName(e.target.value)}
-                  className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#083d5d]"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#094b57]"
                   required
                 />
               </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowAddBannerModal(false)}
-                  className="px-4 py-2 border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50 border-none cursor-pointer"
+                  className="px-4 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 bg-white cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#083d5d] text-white rounded text-sm font-semibold hover:bg-[#062c43] border-none cursor-pointer"
+                  style={{ backgroundColor: "#094b57" }}
+                  className="px-5 py-2 text-white rounded-xl text-sm font-bold hover:opacity-95 border-none cursor-pointer shadow-sm"
                 >
                   Save Image
                 </button>
