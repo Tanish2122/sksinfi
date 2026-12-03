@@ -110,10 +110,9 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Why Investment", href: "/why_investment" },
       { label: "Mutual Fund & SIP", href: "/mutual_funds" },
       { label: "G-Secs & Bonds", href: "/govt-securities" },
-      { label: "NCD", href: "/ncd" },
+      { label: "NCD & Fixed Deposit", href: "/ncd" },
       { label: "Unlisted Shares", href: "/unlisted_shares" },
-      { label: "Equity", href: "/equity_demat" },
-      { label: "Fixed Deposit", href: "/fixed-deposit" }
+      { label: "Equity", href: "/equity_demat" }
     ]
   },
   {

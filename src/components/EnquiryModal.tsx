@@ -69,19 +69,17 @@ const categoryProductsMap: Record<string, string[]> = {
   "Investment": [
     "Mutual Funds & SIP",
     "Bonds & Debentures",
-    "Non Convertible Debentures (NCDs)",
+    "NCD & Fixed Deposit",
     "Govt. Securities (G-Sec)",
     "Unlisted Shares",
-    "Fixed Deposit",
     "Equity & Demat"
   ],
   "Investments": [
     "Mutual Funds & SIP",
     "Bonds & Debentures",
-    "Non Convertible Debentures (NCDs)",
+    "NCD & Fixed Deposit",
     "Govt. Securities (G-Sec)",
     "Unlisted Shares",
-    "Fixed Deposit",
     "Equity & Demat"
   ],
   "Insurance": [
