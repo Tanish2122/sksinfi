@@ -3204,17 +3204,20 @@ html {
 }
 
 .sks-page-sec .row.align-items-center,
-.sks-page-sec-cream .row.align-items-center {
+.sks-page-sec-cream .row.align-items-center,
+.stock .row.align-items-center {
   align-items: center !important;
 }
 
 .sks-page-sec .row.align-items-center > [class*="col"],
-.sks-page-sec-cream .row.align-items-center > [class*="col"] {
+.sks-page-sec-cream .row.align-items-center > [class*="col"],
+.stock .row.align-items-center > [class*="col"] {
   justify-content: center !important;
 }
 
 .sks-page-sec .row.align-items-center > [class*="col"] > div,
-.sks-page-sec-cream .row.align-items-center > [class*="col"] > div {
+.sks-page-sec-cream .row.align-items-center > [class*="col"] > div,
+.stock .row.align-items-center > [class*="col"] > div {
   flex: 0 0 auto !important;
 }
 
