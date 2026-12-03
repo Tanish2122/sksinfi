@@ -2273,7 +2273,12 @@ html {
 /* 1. Hero & Badges */
 .apna-hero {
   padding: clamp(32px, 4.2vh, 48px) 0 clamp(28px, 3.8vh, 42px) 0;
-  background: #ffffff;
+  background-color: #faf8f4;
+  background-image: url('/img/hero-light-banner.svg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid rgba(182, 148, 85, 0.22);
   position: relative;
   overflow: hidden;
 }

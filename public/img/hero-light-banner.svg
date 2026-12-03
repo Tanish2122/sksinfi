@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Soft Warm Ivory Light Theme Canvas -->
+    <linearGradient id="bgSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#fbf9f3"/>
+      <stop offset="100%" stop-color="#eef4f5"/>
+    </linearGradient>
+
+    <!-- Warm Champagne Radial Glow -->
+    <radialGradient id="goldGlow" cx="62%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#d4b06a" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#e9c787" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Sea-Teal Atmospheric Wash -->
+    <radialGradient id="tealGlow" cx="25%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="#094b57" stop-opacity="0.13"/>
+      <stop offset="60%" stop-color="#0d6979" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Ascending Wave Fill -->
+    <linearGradient id="waveTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#094b57" stop-opacity="0.04"/>
+      <stop offset="50%" stop-color="#094b57" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#094b57" stop-opacity="0.19"/>
+    </linearGradient>
+
+    <linearGradient id="waveGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b69455" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#b69455" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#d4b06a" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <!-- Crisp Growth Bars Gradient -->
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#094b57" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#094b57" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="barGradGold" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#b69455" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#b69455" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <!-- Subtle Dot Grid Pattern -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#094b57" fill-opacity="0.10"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Light Canvas -->
+  <rect width="1600" height="720" fill="url(#bgSky)"/>
+  <rect width="1600" height="720" fill="url(#goldGlow)"/>
+  <rect width="1600" height="720" fill="url(#tealGlow)"/>
+
+  <!-- Fine Dot-Grid Accent Behind Center & Right -->
+  <rect x="460" y="0" width="1140" height="720" fill="url(#dotGrid)" opacity="0.72"/>
+
+  <!-- Geometric Advisory Compass & Concentric Rings -->
+  <g transform="translate(820, 320)" fill="none">
+    <circle r="330" stroke="#b69455" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="6 9"/>
+    <circle r="245" stroke="#094b57" stroke-opacity="0.16" stroke-width="1.2"/>
+    <circle r="170" stroke="#b69455" stroke-opacity="0.26" stroke-width="1.3"/>
+  </g>
+
+  <!-- Modern Indian Financial Skyline + Bank & Heritage Architecture Silhouette -->
+  <g fill="#094b57" fill-opacity="0.105">
+    <rect x="610" y="490" width="42" height="230" rx="3"/>
+    <rect x="662" y="435" width="56" height="285" rx="3"/>
+    <rect x="728" y="468" width="46" height="252" rx="3"/>
+    <!-- Classical Institutional Bank Pediment Silhouette -->
+    <path d="M784 510 L846 462 L908 510 Z"/>
+    <rect x="792" y="510" width="108" height="210"/>
+    <!-- Corporate Towers & Commercial Skyline -->
+    <rect x="912" y="395" width="60" height="325" rx="4"/>
+    <rect x="984" y="330" width="68" height="390" rx="4"/>
+    <rect x="1064" y="370" width="56" height="350" rx="4"/>
+    <rect x="1132" y="290" width="74" height="430" rx="5"/>
+    <rect x="1220" y="345" width="66" height="375" rx="4"/>
+    <rect x="1298" y="400" width="60" height="320" rx="4"/>
+    <rect x="1370" y="440" width="78" height="280" rx="4"/>
+  </g>
+
+  <!-- Crisp Window Trim Accents on Skyline -->
+  <g stroke="#b69455" stroke-opacity="0.22" stroke-width="1.5">
+    <line x1="998" y1="360" x2="1038" y2="360"/>
+    <line x1="998" y1="382" x2="1038" y2="382"/>
+    <line x1="998" y1="404" x2="1038" y2="404"/>
+    <line x1="1146" y1="322" x2="1192" y2="322"/>
+    <line x1="1146" y1="344" x2="1192" y2="344"/>
+    <line x1="1146" y1="366" x2="1192" y2="366"/>
+  </g>
+
+  <!-- Ascending Financial Growth Chart Columns -->
+  <g>
+    <rect x="490" y="572" width="44" height="148" rx="6" fill="url(#barGrad)"/>
+    <rect x="554" y="528" width="44" height="192" rx="6" fill="url(#barGradGold)"/>
+    <rect x="618" y="482" width="44" height="238" rx="6" fill="url(#barGrad)"/>
+    <rect x="682" y="428" width="44" height="292" rx="6" fill="url(#barGradGold)"/>
+    <rect x="746" y="378" width="44" height="342" rx="6" fill="url(#barGrad)"/>
+    <rect x="810" y="325" width="44" height="395" rx="6" fill="url(#barGradGold)"/>
+  </g>
+
+  <!-- Sweeping Teal Horizon Wave & Champagne Gold Trajectory -->
+  <path d="M-40 652 C 250 640, 480 555, 740 442 C 985 335, 1215 238, 1620 142 L 1620 720 L -40 720 Z" fill="url(#waveTeal)"/>
+  <path d="M160 720 C 460 650, 740 538, 1005 410 C 1235 298, 1425 212, 1620 172" fill="none" stroke="url(#waveGold)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-40 682 C 300 660, 540 572, 835 438 C 1100 318, 1340 192, 1615 106" fill="none" stroke="#b69455" stroke-opacity="0.46" stroke-width="2.2" stroke-dasharray="6 7"/>
+
+  <!-- Glowing Wealth Milestone Nodes Along Chart -->
+  <g fill="#ffffff" stroke="#b69455" stroke-width="2.8">
+    <circle cx="512" cy="572" r="5.5" opacity="0.72"/>
+    <circle cx="640" cy="482" r="6" opacity="0.80"/>
+    <circle cx="768" cy="378" r="6.5" opacity="0.88"/>
+    <circle cx="832" cy="325" r="7.5" opacity="0.95"/>
+  </g>
+
+  <!-- Floating Glass Financial Badges Watermark (Protection & Wealth Motif) -->
+  <g transform="translate(1418, 86)" opacity="0.24" fill="none" stroke="#094b57" stroke-width="2.2">
+    <path d="M55 8 L104 27 V65 C104 97 80 118 55 128 C30 118 6 97 6 65 V27 Z" fill="#b69455" fill-opacity="0.24"/>
+    <path d="M37 46 H73 M37 60 H73 M46 46 C60 46 65 53 60 62 C55 71 42 70 42 70 L66 94" stroke="#094b57" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Soft Left Readability Veil (Keeps H1 Crisp While Letting Right/Bottom Motif Shine) -->
+  <linearGradient id="leftVeil" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+    <stop offset="38%" stop-color="#ffffff" stop-opacity="0.42"/>
+    <stop offset="72%" stop-color="#ffffff" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="1600" height="720" fill="url(#leftVeil)"/>
+</svg>
