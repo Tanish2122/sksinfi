@@ -129,12 +129,12 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
         <div className="lg:col-span-7 space-y-7">
           {/* Input 1: Investment Amount */}
           <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <label className="text-sm font-bold text-slate-700">
+            <div className="flex justify-between items-center gap-2">
+              <label className="text-sm font-bold text-slate-700 leading-snug">
                 {activeTab === "sip" ? "Monthly investment" : "Total investment"}
               </label>
-              <div className="relative inline-flex items-center">
-                <span className="absolute left-3 text-sm font-bold text-[#094b57]">₹</span>
+              <div className="inline-flex items-center shrink-0 px-3 rounded-lg bg-emerald-50/60 border border-emerald-200 focus-within:ring-2 focus-within:ring-[#094b57]/20">
+                <span className="text-sm font-bold text-[#094b57] mr-1 select-none">₹</span>
                 <input
                   type="number"
                   min={500}
@@ -146,7 +146,8 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
                     if (activeTab === "sip") setMonthlyInvestment(val);
                     else setTotalInvestment(val);
                   }}
-                  className="pl-7 pr-3 py-1.5 w-36 text-right font-extrabold text-sm rounded-lg bg-emerald-50/60 border border-emerald-200 text-[#094b57] focus:outline-none focus:ring-2 focus:ring-[#094b57]/20"
+                  style={{ border: "none", background: "transparent", outline: "none" }}
+                  className="w-24 py-1.5 text-right font-extrabold text-sm text-[#094b57]"
                 />
               </div>
             </div>
@@ -172,11 +173,11 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
 
           {/* Input 2: Expected return rate */}
           <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <label className="text-sm font-bold text-slate-700">
+            <div className="flex justify-between items-center gap-2">
+              <label className="text-sm font-bold text-slate-700 leading-snug">
                 Expected return rate (p.a)
               </label>
-              <div className="relative inline-flex items-center">
+              <div className="inline-flex items-center shrink-0 px-3 rounded-lg bg-emerald-50/60 border border-emerald-200 focus-within:ring-2 focus-within:ring-[#094b57]/20">
                 <input
                   type="number"
                   min={1}
@@ -184,9 +185,10 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
                   step={0.5}
                   value={expectedReturn}
                   onChange={(e) => setExpectedReturn(Number(e.target.value))}
-                  className="pl-3 pr-7 py-1.5 w-28 text-right font-extrabold text-sm rounded-lg bg-emerald-50/60 border border-emerald-200 text-[#094b57] focus:outline-none focus:ring-2 focus:ring-[#094b57]/20"
+                  style={{ border: "none", background: "transparent", outline: "none" }}
+                  className="w-14 py-1.5 text-right font-extrabold text-sm text-[#094b57]"
                 />
-                <span className="absolute right-3 text-sm font-bold text-[#094b57]">%</span>
+                <span className="text-sm font-bold text-[#094b57] ml-1.5 select-none">%</span>
               </div>
             </div>
             <input
@@ -207,11 +209,11 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
 
           {/* Input 3: Time period */}
           <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <label className="text-sm font-bold text-slate-700">
+            <div className="flex justify-between items-center gap-2">
+              <label className="text-sm font-bold text-slate-700 leading-snug">
                 Time period
               </label>
-              <div className="relative inline-flex items-center">
+              <div className="inline-flex items-center shrink-0 px-3 rounded-lg bg-emerald-50/60 border border-emerald-200 focus-within:ring-2 focus-within:ring-[#094b57]/20">
                 <input
                   type="number"
                   min={1}
@@ -219,9 +221,10 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
                   step={1}
                   value={timePeriodYears}
                   onChange={(e) => setTimePeriodYears(Number(e.target.value))}
-                  className="pl-3 pr-8 py-1.5 w-28 text-right font-extrabold text-sm rounded-lg bg-emerald-50/60 border border-emerald-200 text-[#094b57] focus:outline-none focus:ring-2 focus:ring-[#094b57]/20"
+                  style={{ border: "none", background: "transparent", outline: "none" }}
+                  className="w-14 py-1.5 text-right font-extrabold text-sm text-[#094b57]"
                 />
-                <span className="absolute right-3 text-xs font-bold text-[#094b57]">Yr</span>
+                <span className="text-xs font-bold text-[#094b57] ml-1.5 select-none">Yr</span>
               </div>
             </div>
             <input

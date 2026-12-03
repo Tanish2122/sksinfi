@@ -181,15 +181,18 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll & mark drawer-open state when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      document.body.classList.add("sks-drawer-open");
     } else {
       document.body.style.overflow = "";
+      document.body.classList.remove("sks-drawer-open");
     }
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove("sks-drawer-open");
     };
   }, [mobileMenuOpen]);
 
@@ -223,7 +226,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
     if (pathname === item.href) return true;
     if (item.children) {
       return item.children.some(
-        (child) => pathname === child.href || pathname === child.href.split("#")[0]
+        (child) => !child.href.includes("#") && pathname === child.href
       );
     }
     return false;
@@ -394,11 +397,15 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            style={{ textDecoration: "none" }}
-            className="flex sm:hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-[#25D366] text-[#25D366] hover:text-white transition-all text-[11px] font-bold border border-white/15 shrink-0"
+            style={{
+              textDecoration: "none",
+              padding: "4px 10px",
+              gap: "5px"
+            }}
+            className="flex sm:hidden items-center rounded-full bg-white/10 hover:bg-[#25D366] text-[#25D366] hover:text-white transition-all text-[11px] font-bold border border-white/25 shrink-0"
           >
             <i className="fab fa-whatsapp text-xs text-[#25D366]"></i>
-            <span className="text-white/95 font-medium text-[10.5px]">WhatsApp</span>
+            <span className="text-white/95 font-medium text-[11px] leading-none">WhatsApp</span>
           </a>
 
           {/* Right Desktop: Secondary Links & Flat Social Media Icons */}
@@ -494,9 +501,12 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
       <header
         id="sks-main-header"
         style={{
-          backgroundColor: "transparent",
+          backgroundColor: isScrolled ? "rgba(255, 255, 255, 0.92)" : "transparent",
+          backdropFilter: isScrolled ? "blur(10px)" : "none",
+          WebkitBackdropFilter: isScrolled ? "blur(10px)" : "none",
+          borderBottom: isScrolled ? "1px solid rgba(9, 75, 87, 0.08)" : "1px solid transparent",
           padding: isScrolled ? "8px 16px" : "12px 20px",
-          transition: "padding 0.25s ease"
+          transition: "padding 0.25s ease, background-color 0.25s ease, border-color 0.25s ease"
         }}
         className="w-full font-sans transition-all duration-200"
       >
@@ -852,26 +862,19 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
           </div>
         </div>
 
-        {/* ================= 3. MOBILE MODERN SLIDE DRAWER ================= */}
+        {/* ================= 3. MOBILE & TABLET SLIDE DRAWER ================= */}
         {mobileMenuOpen && (
-          <div className="sks-mobile-drawer fixed inset-0 z-[10000]">
-            {/* Backdrop with blur */}
+          <div className="sks-mobile-drawer fixed inset-0 z-[10000]" role="dialog" aria-modal="true" aria-label="Site navigation">
+            {/* Backdrop with dark teal blur */}
             <div
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
+              className="sks-drawer-backdrop"
               onClick={() => setMobileMenuOpen(false)}
             />
 
             {/* Slide-in Panel from Right */}
-            <div
-              style={{
-                width: "88vw",
-                maxWidth: "360px",
-                backgroundColor: "#ffffff"
-              }}
-              className="fixed top-0 right-0 bottom-0 z-[10001] shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-300"
-            >
+            <div className="sks-drawer-panel">
               {/* Drawer Top Bar */}
-              <div className="p-3.5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
+              <div className="sks-drawer-header">
                 <a
                   href="/"
                   onClick={(e) => {
@@ -884,14 +887,14 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     }
                   }}
                   style={{ textDecoration: "none" }}
-                  className="flex items-center gap-2 cursor-pointer"
+                  className="flex items-center cursor-pointer"
                 >
                   <img
                     src="/img/sksl.jpg"
                     alt="SKS INFI"
                     style={{
-                      height: "42px",
-                      maxHeight: "44px",
+                      height: "40px",
+                      maxHeight: "42px",
                       width: "auto",
                       maxWidth: "155px",
                       objectFit: "contain"
@@ -899,94 +902,93 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                   />
                 </a>
                 <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close drawer"
-                  className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center border-none cursor-pointer transition-colors"
+                  className="sks-drawer-close"
                 >
-                  <CloseIcon className="w-4 h-4" />
+                  <CloseIcon className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Drawer Quick Action Pills */}
-              <div className="p-3 bg-gray-50/90 border-b border-gray-100 grid grid-cols-2 gap-2 text-xs font-semibold shrink-0">
+              <div className="sks-drawer-quick">
                 <Link
                   href="/partner-with-us"
                   onClick={() => setMobileMenuOpen(false)}
-                  style={{
-                    color: "#003840",
-                    backgroundColor: "#ffffff",
-                    textDecoration: "none"
-                  }}
-                  className="p-2 rounded-xl text-center font-bold border border-gray-200/80 shadow-xs hover:border-[#b7832f] transition-colors text-[11px]"
+                  className="sks-drawer-pill sks-drawer-pill-teal"
                 >
                   Partner With Us
                 </Link>
                 <Link
                   href="/blogs"
                   onClick={() => setMobileMenuOpen(false)}
-                  style={{
-                    color: "#003840",
-                    backgroundColor: "#faf5eb",
-                    textDecoration: "none"
-                  }}
-                  className="p-2 rounded-xl text-center font-bold border border-[#b7832f]/40 shadow-xs text-[#b7832f] transition-colors text-[11px]"
+                  className="sks-drawer-pill sks-drawer-pill-gold"
                 >
-                  Blog
+                  Financial Blogs
                 </Link>
               </div>
 
               {/* Drawer Scrollable Navigation */}
-              <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-1">
+              <div className="sks-drawer-nav">
                 {NAV_ITEMS.map((item) => {
+                  const isContact = item.label === "CONTACT US";
                   const hasChildren = item.children && item.children.length > 0;
                   const isExpanded = !!mobileExpanded[item.label];
                   const active = isItemActive(item);
 
+                  if (isContact) {
+                    return (
+                      <div key={item.label} className="sks-drawer-item pt-1">
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="sks-drawer-cta-link"
+                        >
+                          <span>{item.label}</span>
+                          <ArrowRight className="w-4 h-4 text-[#e9c787]" />
+                        </Link>
+                      </div>
+                    );
+                  }
+
                   return (
-                    <div
-                      key={item.label}
-                      className="border-b border-gray-100/70 last:border-none pb-1 mb-1"
-                    >
+                    <div key={item.label} className="sks-drawer-item">
                       {hasChildren ? (
                         <div>
                           <button
+                            type="button"
                             onClick={() => toggleMobileAccordion(item.label)}
-                            style={{
-                              color: isExpanded ? "#003840" : active ? "#b7832f" : "#003840"
-                            }}
-                            className={`w-full flex items-center justify-between py-2.5 px-3 text-sm font-bold text-left bg-transparent border-none cursor-pointer rounded-xl transition-all ${
+                            className={`sks-drawer-trigger ${
                               isExpanded
-                                ? "bg-[#003840]/[0.05] border-l-2 border-[#b7832f]"
+                                ? "is-expanded"
                                 : active
-                                ? "bg-[#faf1e0]/50"
-                                : "hover:bg-gray-50"
+                                ? "is-active"
+                                : ""
                             }`}
                           >
-                            <span className="uppercase tracking-wider text-[12.5px]">{item.label}</span>
-                            <div className="flex items-center gap-1.5">
+                            <span className="sks-drawer-label">{item.label}</span>
+                            <div className="sks-drawer-trigger-meta">
+                              <span className="sks-drawer-count">{item.children!.length}</span>
                               <ChevronDown
-                                className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
-                                  isExpanded ? "rotate-180 text-[#b7832f]" : ""
+                                className={`w-4 h-4 transition-transform duration-200 ${
+                                  isExpanded ? "rotate-180 text-[#b69455]" : "text-slate-400"
                                 }`}
                               />
                             </div>
                           </button>
 
                           {isExpanded && (
-                            <div className="bg-[#f8fafc] rounded-xl p-2 my-1.5 flex flex-col gap-1 border border-gray-100 animate-in fade-in duration-200">
-                              {/* Direct Parent Link */}
+                            <div className="sks-drawer-submenu">
+                              {/* Direct Parent Overview Link */}
                               {!item.disableParentNav && (
                                 <Link
                                   href={item.href}
                                   onClick={() => setMobileMenuOpen(false)}
-                                  style={{
-                                    color: "#003840",
-                                    textDecoration: "none"
-                                  }}
-                                  className="text-[11.5px] py-1.5 px-3 rounded-lg font-bold text-[#003840] hover:bg-white flex items-center justify-between bg-white/60 border border-gray-200/50 mb-0.5"
+                                  className="sks-drawer-suboverview"
                                 >
-                                  <span>Overview: {item.label}</span>
-                                  <ArrowRight className="w-3.5 h-3.5 text-[#b7832f]" />
+                                  <span>Explore All {item.label}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#b69455]" />
                                 </Link>
                               )}
 
@@ -997,25 +999,13 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                                     key={sub.href + sub.label}
                                     href={sub.href}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    style={{
-                                      color: isSubActive ? "#b69455" : "#334155",
-                                      textDecoration: "none"
-                                    }}
-                                    className={`text-xs py-2 px-3 rounded-lg transition-all flex items-start justify-between gap-2 ${
-                                      isSubActive
-                                        ? "bg-white font-bold shadow-xs border border-[#b69455]/30 text-[#003840]"
-                                        : "hover:bg-white hover:text-[#003840] font-medium"
-                                    }`}
+                                    className={`sks-drawer-sublink ${isSubActive ? "is-active" : ""}`}
                                   >
-                                    <div className="flex items-start gap-2 min-w-0">
-                                      <span
-                                        className={`w-1.5 h-1.5 rounded-full shrink-0 mt-1.5 ${
-                                          isSubActive ? "bg-[#b7832f]" : "bg-[#b7832f]/50"
-                                        }`}
-                                      />
-                                      <span className="leading-snug break-words text-[11.5px]">{sub.label}</span>
+                                    <div className="sks-drawer-sublink-inner">
+                                      <span className="sks-drawer-dot" />
+                                      <span className="sks-drawer-subtext">{sub.label}</span>
                                     </div>
-                                    <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
+                                    <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                                   </Link>
                                 );
                               })}
@@ -1026,18 +1016,10 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                         <Link
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          style={{
-                            color: active ? "#b7832f" : "#003840",
-                            textDecoration: "none"
-                          }}
-                          className={`flex items-center justify-between py-2.5 px-3 text-sm font-bold uppercase tracking-wider rounded-xl transition-colors ${
-                            active
-                              ? "bg-[#faf1e0]/50"
-                              : "hover:text-[#b7832f] hover:bg-gray-50"
-                          }`}
+                          className={`sks-drawer-trigger ${active ? "is-active" : ""}`}
                         >
-                          <span className="text-[12.5px]">{item.label}</span>
-                          <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+                          <span className="sks-drawer-label">{item.label}</span>
+                          <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                         </Link>
                       )}
                     </div>
@@ -1046,44 +1028,33 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
               </div>
 
               {/* Drawer Fixed Bottom Call & Contacts */}
-              <div className="p-4 pb-6 border-t border-gray-100 bg-[#fbfcfd] space-y-2 shrink-0">
+              <div className="sks-drawer-footer">
                 <a
                   href="tel:+919928593122"
-                  style={{
-                    backgroundColor: "#003840",
-                    color: "#ffffff",
-                    textDecoration: "none"
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-xs hover:bg-[#002b31] shadow-xs active:scale-[0.99] transition-all"
+                  className="sks-drawer-action-btn sks-drawer-btn-call"
                 >
-                  <Phone className="w-4 h-4 text-[#f5cb68]" />
-                  <span style={{ color: "#ffffff" }}>Call 24/7 NRI: +91 99285 93122</span>
+                  <Phone className="w-4 h-4 text-[#f5cb68] shrink-0" />
+                  <span>Call 24/7 NRI: +91 99285 93122</span>
                 </a>
 
                 <a
                   href="https://wa.me/919928529222?text=Hello%20SKS%20INFI%2C%20I%20would%20like%20to%20inquire%20about%20financial%20services"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: "#25D366",
-                    color: "#ffffff",
-                    textDecoration: "none"
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-xs hover:bg-[#20bd5a] shadow-xs active:scale-[0.99] transition-all"
+                  className="sks-drawer-action-btn sks-drawer-btn-wa"
                 >
-                  <i className="fab fa-whatsapp text-sm"></i>
-                  <span style={{ color: "#ffffff" }}>Chat on WhatsApp</span>
+                  <i className="fab fa-whatsapp text-base"></i>
+                  <span>Chat on WhatsApp</span>
                 </a>
 
                 {/* Social icons in drawer bottom */}
-                <div className="pt-2 flex items-center justify-center gap-3">
+                <div className="sks-drawer-socials">
                   <a
                     href="https://www.facebook.com/profile.php?id=61580467109664"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
-                    style={{ textDecoration: "none" }}
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-[#003840] hover:border-[#003840] flex items-center justify-center transition-colors text-xs"
+                    className="sks-drawer-social-btn"
                   >
                     <i className="fab fa-facebook-f"></i>
                   </a>
@@ -1092,8 +1063,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    style={{ textDecoration: "none" }}
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-[#003840] hover:border-[#003840] flex items-center justify-center transition-colors text-xs"
+                    className="sks-drawer-social-btn"
                   >
                     <i className="fab fa-instagram"></i>
                   </a>
@@ -1102,8 +1072,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
-                    style={{ textDecoration: "none" }}
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-[#003840] hover:border-[#003840] flex items-center justify-center transition-colors text-xs"
+                    className="sks-drawer-social-btn"
                   >
                     <i className="fab fa-youtube"></i>
                   </a>
@@ -1112,8 +1081,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    style={{ textDecoration: "none" }}
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-[#003840] hover:border-[#003840] flex items-center justify-center transition-colors text-xs"
+                    className="sks-drawer-social-btn"
                   >
                     <i className="fab fa-linkedin-in"></i>
                   </a>
@@ -1122,8 +1090,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="X Twitter"
-                    style={{ textDecoration: "none" }}
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-[#003840] hover:border-[#003840] flex items-center justify-center transition-colors text-xs"
+                    className="sks-drawer-social-btn"
                   >
                     <i className="fa-brands fa-x-twitter"></i>
                   </a>
@@ -1133,8 +1100,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     rel="noopener noreferrer"
                     aria-label="Google Reviews"
                     title="Google Reviews"
-                    style={{ textDecoration: "none" }}
-                    className="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-[#003840] hover:border-[#003840] flex items-center justify-center transition-colors text-xs"
+                    className="sks-drawer-social-btn"
                   >
                     <i className="fab fa-google"></i>
                   </a>
@@ -1147,55 +1113,53 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
     </div>
 
       {/* ================= 4. FLOATING WHATSAPP BUTTON ================= */}
-      <aside
-        aria-label="WhatsApp quick chat"
-        style={{
-          position: "fixed",
-          right: "20px",
-          bottom: "20px",
-          zIndex: 99999,
-          pointerEvents: mobileMenuOpen ? "none" : "auto"
-        }}
-        className={`transition-all duration-200 ${
-          mobileMenuOpen ? "opacity-0 scale-75" : "opacity-100 scale-100"
-        }`}
-      >
-        <a
-          href="https://wa.me/919928529222?text=Hello%20SKS%20INFI%2C%20I%20would%20like%20to%20inquire%20about%20financial%20services"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp with SKS INFI"
+      {!mobileMenuOpen && (
+        <aside
+          aria-label="WhatsApp quick chat"
           style={{
-            backgroundColor: "#25D366",
-            color: "#ffffff",
-            width: "52px",
-            height: "52px",
-            borderRadius: "50%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 6px 20px rgba(37, 211, 102, 0.45)",
-            transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-            textDecoration: "none",
-            cursor: "pointer",
-            position: "relative",
-            overflow: "hidden"
+            position: "fixed",
+            right: "20px",
+            bottom: "20px",
+            zIndex: 99999
           }}
-          className="hover:scale-105 active:scale-95 group"
         >
-          <i className="fab fa-whatsapp text-2xl relative z-10"></i>
-          {/* Subtle inner glow ring (stays within bounds on mobile) */}
-          <span
+          <a
+            href="https://wa.me/919928529222?text=Hello%20SKS%20INFI%2C%20I%20would%20like%20to%20inquire%20about%20financial%20services"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp with SKS INFI"
             style={{
-              position: "absolute",
-              inset: "3px",
+              backgroundColor: "#25D366",
+              color: "#ffffff",
+              width: "52px",
+              height: "52px",
               borderRadius: "50%",
-              border: "2px solid rgba(255, 255, 255, 0.45)"
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: "0 6px 20px rgba(37, 211, 102, 0.45)",
+              transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+              textDecoration: "none",
+              cursor: "pointer",
+              position: "relative",
+              overflow: "hidden"
             }}
-            className="animate-pulse pointer-events-none"
-          />
-        </a>
-      </aside>
+            className="hover:scale-105 active:scale-95 group"
+          >
+            <i className="fab fa-whatsapp text-2xl relative z-10"></i>
+            {/* Subtle inner glow ring (stays within bounds on mobile) */}
+            <span
+              style={{
+                position: "absolute",
+                inset: "3px",
+                borderRadius: "50%",
+                border: "2px solid rgba(255, 255, 255, 0.45)"
+              }}
+              className="animate-pulse pointer-events-none"
+            />
+          </a>
+        </aside>
+      )}
     </>
   );
 }
