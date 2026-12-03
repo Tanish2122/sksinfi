@@ -19,6 +19,7 @@ interface NavbarProps {
 interface NavItem {
   label: string;
   href: string;
+  disableParentNav?: boolean;
   columns?: number;
   dropdownWidth?: string;
   dropdownAlign?: "left" | "right";
@@ -101,7 +102,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "INVESTMENT",
-    href: "/investment",
+    href: "/why_investment",
+    disableParentNav: true,
     dropdownWidth: "325px",
     subtitle: "Wealth Creation & Portfolio Management",
     children: [
@@ -608,30 +610,61 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     onMouseEnter={() => hasChildren && handleMouseEnter(item.label)}
                     onMouseLeave={() => hasChildren && handleMouseLeave()}
                   >
-                    <Link
-                      href={item.href}
-                      style={{
-                        color: "#003840",
-                        textDecoration: "none",
-                        whiteSpace: "nowrap",
-                        fontSize: "12.5px",
-                        letterSpacing: "0.02em",
-                        fontWeight: 600,
-                        padding: "6px 6px"
-                      }}
-                      className="sks-main-nav-link relative inline-flex items-center gap-1 uppercase hover:text-[#b7832f] transition-colors duration-150"
-                    >
-                      <span style={{ whiteSpace: "nowrap" }}>{item.label}</span>
-                      {hasChildren && (
-                        <ChevronDown
-                          className={`w-3 h-3 transition-transform duration-200 shrink-0 stroke-[2.2] ${
-                            isOpen
-                              ? "rotate-180 text-[#b7832f]"
-                              : "text-[#003840] group-hover:text-[#b7832f]"
-                          }`}
-                        />
-                      )}
-                    </Link>
+                    {item.disableParentNav ? (
+                      <button
+                        type="button"
+                        onClick={() => hasChildren && setActiveDropdown(isOpen ? null : item.label)}
+                        style={{
+                          color: "#003840",
+                          textDecoration: "none",
+                          whiteSpace: "nowrap",
+                          fontSize: "12.5px",
+                          letterSpacing: "0.02em",
+                          fontWeight: 600,
+                          padding: "6px 6px",
+                          background: "transparent",
+                          border: "none",
+                          cursor: "pointer"
+                        }}
+                        className="sks-main-nav-link relative inline-flex items-center gap-1 uppercase hover:text-[#b7832f] transition-colors duration-150"
+                      >
+                        <span style={{ whiteSpace: "nowrap" }}>{item.label}</span>
+                        {hasChildren && (
+                          <ChevronDown
+                            className={`w-3 h-3 transition-transform duration-200 shrink-0 stroke-[2.2] ${
+                              isOpen
+                                ? "rotate-180 text-[#b7832f]"
+                                : "text-[#003840] group-hover:text-[#b7832f]"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        style={{
+                          color: "#003840",
+                          textDecoration: "none",
+                          whiteSpace: "nowrap",
+                          fontSize: "12.5px",
+                          letterSpacing: "0.02em",
+                          fontWeight: 600,
+                          padding: "6px 6px"
+                        }}
+                        className="sks-main-nav-link relative inline-flex items-center gap-1 uppercase hover:text-[#b7832f] transition-colors duration-150"
+                      >
+                        <span style={{ whiteSpace: "nowrap" }}>{item.label}</span>
+                        {hasChildren && (
+                          <ChevronDown
+                            className={`w-3 h-3 transition-transform duration-200 shrink-0 stroke-[2.2] ${
+                              isOpen
+                                ? "rotate-180 text-[#b7832f]"
+                                : "text-[#003840] group-hover:text-[#b7832f]"
+                            }`}
+                          />
+                        )}
+                      </Link>
+                    )}
 
                     {/* Premium Mega & Standard Dropdown Card */}
                     {hasChildren && (
@@ -943,18 +976,20 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                           {isExpanded && (
                             <div className="bg-[#f8fafc] rounded-xl p-2 my-1.5 flex flex-col gap-1 border border-gray-100 animate-in fade-in duration-200">
                               {/* Direct Parent Link */}
-                              <Link
-                                href={item.href}
-                                onClick={() => setMobileMenuOpen(false)}
-                                style={{
-                                  color: "#003840",
-                                  textDecoration: "none"
-                                }}
-                                className="text-[11.5px] py-1.5 px-3 rounded-lg font-bold text-[#003840] hover:bg-white flex items-center justify-between bg-white/60 border border-gray-200/50 mb-0.5"
-                              >
-                                <span>Overview: {item.label}</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#b7832f]" />
-                              </Link>
+                              {!item.disableParentNav && (
+                                <Link
+                                  href={item.href}
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  style={{
+                                    color: "#003840",
+                                    textDecoration: "none"
+                                  }}
+                                  className="text-[11.5px] py-1.5 px-3 rounded-lg font-bold text-[#003840] hover:bg-white flex items-center justify-between bg-white/60 border border-gray-200/50 mb-0.5"
+                                >
+                                  <span>Overview: {item.label}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#b7832f]" />
+                                </Link>
+                              )}
 
                               {item.children!.map((sub) => {
                                 const isSubActive = pathname === sub.href;
