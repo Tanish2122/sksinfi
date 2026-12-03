@@ -102,7 +102,7 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
           <button
             type="button"
             onClick={() => setActiveTab("sip")}
-            className={`px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+            className={`min-h-[44px] px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
               activeTab === "sip"
                 ? "bg-[#094b57] text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900 bg-transparent"
@@ -113,7 +113,7 @@ export default function SIPCalculator({ onStartSIP }: SIPCalculatorProps) {
           <button
             type="button"
             onClick={() => setActiveTab("lumpsum")}
-            className={`px-6 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+            className={`min-h-[44px] px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
               activeTab === "lumpsum"
                 ? "bg-[#094b57] text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900 bg-transparent"

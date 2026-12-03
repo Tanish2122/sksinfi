@@ -196,7 +196,7 @@ function BlogsContent() {
             className="bg-white border-b border-gray-200"
           >
             <div className="max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center gap-3 sm:gap-3.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none justify-start md:justify-center">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 justify-center">
                 {categories.map((cat) => {
                   const count =
                     cat === "All"
@@ -209,12 +209,12 @@ function BlogsContent() {
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
                       style={{
-                        height: "40px",
+                        minHeight: "44px",
                         backgroundColor: isActive ? "#094b57" : "transparent",
                         color: isActive ? "#ffffff" : "#475569",
                         border: isActive ? "1.5px solid #094b57" : "1.5px solid #d1d5db"
                       }}
-                      className={`whitespace-nowrap h-[40px] px-4 sm:px-4.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all inline-flex items-center justify-center gap-2.5 cursor-pointer shrink-0 ${
+                      className={`whitespace-nowrap min-h-[44px] px-4 sm:px-5 rounded-full text-xs sm:text-[13px] font-semibold transition-all inline-flex items-center justify-center gap-2.5 cursor-pointer shrink-0 ${
                         isActive
                           ? "shadow-sm shadow-[#094b57]/20 font-bold"
                           : "hover:border-[#094b57] hover:text-[#094b57] hover:bg-[#094b57]/5"
@@ -613,7 +613,7 @@ function BlogsContent() {
                             <Link
                               href={`/blogs/${post.slug}`}
                               style={{ color: "#094b57", textDecoration: "none" }}
-                              className="text-xs font-bold hover:text-[#b69455] inline-flex items-center gap-1 transition shrink-0"
+                              className="min-h-[44px] text-xs font-bold hover:text-[#b69455] inline-flex items-center gap-1 transition shrink-0"
                             >
                               <span>Read More</span>
                               <ArrowRight className="w-3.5 h-3.5 text-[#b69455]" />

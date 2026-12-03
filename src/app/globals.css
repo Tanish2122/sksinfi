@@ -3328,3 +3328,211 @@ html {
   box-shadow: 0 4px 12px rgba(9, 75, 87, 0.05);
 }
 
+/* ================================================================
+   UNIVERSAL RESPONSIVE SYSTEM (Mobile <768px | Tablet 768px-1024px)
+   ================================================================ */
+
+/* 1. Global horizontal overflow containment (preserves sticky nav) */
+html,
+body,
+main,
+#main-content,
+section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#loan-popup-container:not(.active) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 2. Responsive Media & Data Tables */
+img,
+video,
+iframe,
+embed,
+object {
+  max-width: 100%;
+}
+
+iframe[src*="youtube"],
+iframe[src*="maps"],
+video {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  table:not(.table-fixed):not(.no-mobile-scroll) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 3. Tablet Breakpoint (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .sks-page-sec,
+  .sks-page-sec-cream {
+    padding: 2.5rem 0;
+  }
+
+  .apna-hero {
+    padding: 28px 0;
+  }
+
+  .sks-cta-banner {
+    padding: 28px 24px;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px 18px !important;
+  }
+
+  .row.g-5 {
+    --bs-gutter-x: 1.75rem !important;
+  }
+}
+
+/* 4. Mobile Breakpoint (< 768px) */
+@media (max-width: 767.98px) {
+  /* Prevent Bootstrap g-4/g-5 negative margins from bleeding beyond mobile viewport */
+  .row.g-4,
+  .row.g-5,
+  .row {
+    --bs-gutter-x: 1rem !important;
+    --bs-gutter-y: 1.25rem !important;
+  }
+
+  /* Comfortable mobile section spacing */
+  .sks-page-sec,
+  .sks-page-sec-cream,
+  section.stock,
+  section.py-5 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .apna-hero {
+    padding: 22px 0 28px !important;
+  }
+
+  .hero-enquiry-card {
+    padding: 18px 16px !important;
+  }
+
+  /* Responsive Typography Scaling */
+  h1,
+  .sks-hero-title,
+  .hero-content h1 {
+    font-size: clamp(1.55rem, 6.2vw, 2rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  h2,
+  .sks-sec-title {
+    font-size: clamp(1.3rem, 5vw, 1.7rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  .sks-lead {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Compact inner cards & banners */
+  .sks-cta-banner {
+    padding: 22px 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .sks-feature-card {
+    padding: 16px !important;
+  }
+
+  .sks-cta-banner .d-flex.flex-wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Force single-column fallback on custom multi-column grids */
+  .why-grid,
+  .features-grid,
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* >= 44px Accessible Touch Targets on Mobile */
+  main button:not(.accordion-button):not(.testimonial-nav-btn):not(.testimonial-dot),
+  main .btn,
+  main a.sks-btn-nj,
+  main a.sks-btn-primary,
+  main a.sks-btn-gold,
+  main a.sks-btn-outline,
+  main a.sks-btn-outline-light,
+  main .btn-apna-primary,
+  main .btn-apna-accent,
+  main .btn-apna-outline,
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  main select,
+  .sks-cta-banner a,
+  .sks-cta-banner button,
+  .footer-social-btn {
+    min-height: 44px !important;
+  }
+
+  /* Standalone phone/email & list navigation links inside sections */
+  main a[href^="tel:"],
+  main a[href^="mailto:"],
+  main ul li a[href^="/"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer-social-btn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .sks-btn-nj,
+  .sks-btn-primary,
+  .sks-btn-gold,
+  .sks-btn-outline,
+  .sks-btn-outline-light {
+    white-space: normal !important;
+    text-align: center;
+    padding: 10px 18px !important;
+  }
+
+  .sks-mobile-drawer a,
+  .sks-mobile-drawer button {
+    min-height: 44px !important;
+  }
+
+  #sks-navbar-oval-container {
+    padding: 0 12px 0 14px !important;
+  }
+
+  #loan-popup-toggle {
+    bottom: 86px !important;
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+  }
+
+  #home-enquiry-form .row .col-4 {
+    width: 42% !important;
+    flex: 0 0 42% !important;
+    max-width: 42% !important;
+  }
+
+  #home-enquiry-form .row .col-8 {
+    width: 58% !important;
+    flex: 0 0 58% !important;
+    max-width: 58% !important;
+  }
+}
+

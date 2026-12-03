@@ -304,8 +304,8 @@ export default function MsmePage() {
           }}
         >
           {/* Ambient Lighting Gradients */}
-          <div className="absolute top-0 right-0 -mr-28 -mt-28 w-[460px] h-[460px] rounded-full bg-white/5 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[400px] h-[400px] rounded-full bg-[#b69455]/15 blur-3xl pointer-events-none" />
+          <div className="hidden sm:block absolute top-0 right-0 -mr-28 -mt-28 w-[460px] h-[460px] rounded-full bg-white/5 blur-3xl pointer-events-none" />
+          <div className="hidden sm:block absolute bottom-0 left-0 -ml-20 -mb-20 w-[400px] h-[400px] rounded-full bg-[#b69455]/15 blur-3xl pointer-events-none" />
 
           <div
             style={{
@@ -1083,7 +1083,7 @@ export default function MsmePage() {
                           color: "#094b57",
                           textDecoration: "none"
                         }}
-                        className="hover:text-[#b69455] transition-colors"
+                        className="min-h-[44px] hover:text-[#b69455] transition-colors"
                       >
                         <span>Full Details</span>
                         <ArrowRight size={13} />
@@ -1753,7 +1753,7 @@ export default function MsmePage() {
                   </p>
                   <button
                     onClick={() => setFormSuccess(false)}
-                    className="mt-4 px-6 py-2 rounded-full bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase hover:bg-emerald-700 transition"
+                    className="mt-4 min-h-[44px] px-6 py-2.5 rounded-full bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase hover:bg-emerald-700 transition"
                   >
                     Submit Another Query
                   </button>

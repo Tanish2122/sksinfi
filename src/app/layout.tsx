@@ -1,6 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#094b57"
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sksinfi.com"),
@@ -165,7 +172,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen text-[#333333] bg-white font-['Poppins',sans-serif]" suppressHydrationWarning>
+      <body className="antialiased min-h-screen overflow-x-clip text-[#333333] bg-white font-['Poppins',sans-serif]" suppressHydrationWarning>
         {children}
 
         {/* Google Analytics / Google Tag Manager (gtag.js) */}

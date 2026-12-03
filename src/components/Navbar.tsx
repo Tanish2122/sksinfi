@@ -309,9 +309,9 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
           style={{ maxWidth: "1380px", minHeight: "38px" }}
           className="w-full mx-auto px-3 sm:px-6 lg:px-8 sm:pl-10 lg:pl-12 flex items-center justify-between gap-2 sm:gap-3 relative z-10 py-1 sm:py-1.5"
         >
-          {/* Left: NRI 24/7 Helpline & Mobile Auspicious Emblems */}
+          {/* Left: NRI 24/7 Helpline & Mobile/Tablet Auspicious Emblems */}
           <div className="flex items-center gap-1 sm:gap-2">
-            <div className="flex md:hidden items-center gap-1 mr-1 shrink-0" title="परस्परोपग्रहो जीवानाम् • जय जिनेंद्र">
+            <div className="flex lg:hidden items-center gap-1 mr-1 shrink-0" title="परस्परोपग्रहो जीवानाम् • जय जिनेंद्र">
               <div className="bg-white px-1 py-0.5 rounded shadow-xs flex items-center">
                 <img
                   src="/img/jain-symbol.jpg"
@@ -334,8 +334,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
               style={{ color: "#ffffff" }}
               className="text-[11px] sm:text-[12.5px] font-normal whitespace-nowrap"
             >
-              <span className="hidden sm:inline">24/7 Service Available to NRI:</span>
-              <span className="sm:hidden">24/7 NRI:</span>
+              <span className="hidden xl:inline">24/7 Service Available to NRI:</span>
+              <span className="hidden min-[430px]:inline xl:hidden">24/7 NRI:</span>
             </span>
             <a
               href="tel:+919928593122"
@@ -348,8 +348,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             <span className="text-white/35 ml-4 lg:ml-7 hidden md:inline select-none font-light">|</span>
           </div>
 
-          {/* Center: Auspicious Jain Emblems (Prateek Chinh & Jai Jinendra Swastika) */}
-          <div className="hidden md:flex items-center justify-center shrink-0">
+          {/* Center: Auspicious Jain Emblems (Desktop >= 1024px) */}
+          <div className="hidden lg:flex items-center justify-center shrink-0">
             <div
               title="परस्परोपग्रहो जीवानाम् • जय जिनेंद्र"
               style={{
@@ -403,7 +403,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
 
           {/* Right Desktop: Secondary Links & Flat Social Media Icons */}
           <div className="hidden sm:flex items-center gap-3 sm:gap-4 shrink-0">
-            <div className="sks-top-nav hidden md:flex items-center gap-2.5 lg:gap-3 text-[11.5px] sm:text-xs">
+            <div className="sks-top-nav hidden lg:flex items-center gap-2.5 lg:gap-3 text-[11.5px] sm:text-xs">
               <Link
                 href="/partner-with-us"
                 style={{ color: "#ffffff", textDecoration: "none" }}
@@ -824,7 +824,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                   color: "#003840",
                   textDecoration: "none"
                 }}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center hover:bg-[#003840]/10 active:scale-95 transition-all shrink-0"
+                className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#003840]/10 active:scale-95 transition-all shrink-0"
               >
                 <Phone className="w-4 h-4 text-[#b7832f]" />
               </a>
@@ -837,7 +837,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                   backgroundColor: "#003840",
                   color: "#ffffff"
                 }}
-                className="h-9 px-3 sm:h-10 sm:px-3.5 rounded-xl flex items-center justify-center gap-1.5 border-none cursor-pointer hover:bg-[#002b31] active:scale-95 transition-all shadow-xs shrink-0"
+                className="h-11 min-w-[44px] px-3.5 rounded-xl flex items-center justify-center gap-1.5 border-none cursor-pointer hover:bg-[#002b31] active:scale-95 transition-all shadow-xs shrink-0"
               >
                 {mobileMenuOpen ? (
                   <CloseIcon className="w-5 h-5 text-white" />
@@ -1151,8 +1151,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
         aria-label="WhatsApp quick chat"
         style={{
           position: "fixed",
-          right: "24px",
-          bottom: "24px",
+          right: "20px",
+          bottom: "20px",
           zIndex: 99999,
           pointerEvents: mobileMenuOpen ? "none" : "auto"
         }}
@@ -1168,8 +1168,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
           style={{
             backgroundColor: "#25D366",
             color: "#ffffff",
-            width: "56px",
-            height: "56px",
+            width: "52px",
+            height: "52px",
             borderRadius: "50%",
             display: "flex",
             alignItems: "center",
@@ -1178,21 +1178,21 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
             textDecoration: "none",
             cursor: "pointer",
-            position: "relative"
+            position: "relative",
+            overflow: "hidden"
           }}
-          className="hover:scale-110 active:scale-95 group"
+          className="hover:scale-105 active:scale-95 group"
         >
-          <i className="fab fa-whatsapp text-3xl"></i>
-          {/* Subtle pulse ring */}
+          <i className="fab fa-whatsapp text-2xl relative z-10"></i>
+          {/* Subtle inner glow ring (stays within bounds on mobile) */}
           <span
             style={{
               position: "absolute",
-              inset: "-4px",
+              inset: "3px",
               borderRadius: "50%",
-              border: "2px solid #25D366",
-              opacity: 0.6
+              border: "2px solid rgba(255, 255, 255, 0.45)"
             }}
-            className="animate-ping pointer-events-none"
+            className="animate-pulse pointer-events-none"
           />
         </a>
       </aside>
