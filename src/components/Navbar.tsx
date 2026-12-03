@@ -9,8 +9,29 @@ import {
   Phone,
   Menu as MenuIcon,
   X as CloseIcon,
-  ArrowRight
+  ArrowRight,
+  Info,
+  Briefcase,
+  Globe,
+  Landmark,
+  Building2,
+  TrendingUp,
+  ShieldCheck,
+  FileCheck2,
+  PhoneCall
 } from "lucide-react";
+
+const DRAWER_ICONS: Record<string, React.ReactNode> = {
+  "ABOUT US": <Info className="w-4 h-4" />,
+  "MSME": <Briefcase className="w-4 h-4" />,
+  "NRI DESK": <Globe className="w-4 h-4" />,
+  "LOAN": <Landmark className="w-4 h-4" />,
+  "REAL ESTATE": <Building2 className="w-4 h-4" />,
+  "INVESTMENT": <TrendingUp className="w-4 h-4" />,
+  "INSURANCE": <ShieldCheck className="w-4 h-4" />,
+  "Tax & Compliances": <FileCheck2 className="w-4 h-4" />,
+  "CONTACT US": <PhoneCall className="w-4 h-4" />
+};
 
 interface NavbarProps {
   onOpenEnquiry?: (category?: string, product?: string) => void;
@@ -839,23 +860,22 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                 <Phone className="w-4 h-4 text-[#b7832f]" />
               </a>
 
-              {/* Hamburger Menu Toggle Button */}
+              {/* Hamburger Menu Toggle Button (Clean transparent bg, dark teal bars) */}
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 style={{
-                  backgroundColor: "#003840",
-                  color: "#ffffff"
+                  backgroundColor: "transparent",
+                  color: "#003840",
+                  boxShadow: "none"
                 }}
-                className="h-11 min-w-[44px] px-3.5 rounded-xl flex items-center justify-center gap-1.5 border-none cursor-pointer hover:bg-[#002b31] active:scale-95 transition-all shadow-xs shrink-0"
+                className="w-11 h-11 min-w-[44px] rounded-full flex items-center justify-center border-none cursor-pointer hover:bg-[#003840]/[0.07] active:scale-95 transition-all shrink-0"
               >
                 {mobileMenuOpen ? (
-                  <CloseIcon className="w-5 h-5 text-white" />
+                  <CloseIcon className="w-6 h-6 text-[#003840]" strokeWidth={2.2} />
                 ) : (
-                  <>
-                    <MenuIcon className="w-5 h-5 text-white" />
-                    <span className="text-[11.5px] font-bold uppercase tracking-wider text-white hidden xs:inline">Menu</span>
-                  </>
+                  <MenuIcon className="w-6 h-6 text-[#003840]" strokeWidth={2.2} />
                 )}
               </button>
             </div>
@@ -936,6 +956,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                   const hasChildren = item.children && item.children.length > 0;
                   const isExpanded = !!mobileExpanded[item.label];
                   const active = isItemActive(item);
+                  const navIcon = DRAWER_ICONS[item.label];
 
                   if (isContact) {
                     return (
@@ -945,7 +966,10 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                           onClick={() => setMobileMenuOpen(false)}
                           className="sks-drawer-cta-link"
                         >
-                          <span>{item.label}</span>
+                          <span className="sks-drawer-label-wrap">
+                            <span className="sks-drawer-icon sks-drawer-icon-cta">{navIcon}</span>
+                            <span>{item.label}</span>
+                          </span>
                           <ArrowRight className="w-4 h-4 text-[#e9c787]" />
                         </Link>
                       </div>
@@ -967,7 +991,10 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                                 : ""
                             }`}
                           >
-                            <span className="sks-drawer-label">{item.label}</span>
+                            <span className="sks-drawer-label-wrap">
+                              <span className="sks-drawer-icon">{navIcon}</span>
+                              <span className="sks-drawer-label">{item.label}</span>
+                            </span>
                             <div className="sks-drawer-trigger-meta">
                               <span className="sks-drawer-count">{item.children!.length}</span>
                               <ChevronDown
@@ -1018,7 +1045,10 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                           onClick={() => setMobileMenuOpen(false)}
                           className={`sks-drawer-trigger ${active ? "is-active" : ""}`}
                         >
-                          <span className="sks-drawer-label">{item.label}</span>
+                          <span className="sks-drawer-label-wrap">
+                            <span className="sks-drawer-icon">{navIcon}</span>
+                            <span className="sks-drawer-label">{item.label}</span>
+                          </span>
                           <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                         </Link>
                       )}
@@ -1029,23 +1059,25 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
 
               {/* Drawer Fixed Bottom Call & Contacts */}
               <div className="sks-drawer-footer">
-                <a
-                  href="tel:+919928593122"
-                  className="sks-drawer-action-btn sks-drawer-btn-call"
-                >
-                  <Phone className="w-4 h-4 text-[#f5cb68] shrink-0" />
-                  <span>Call 24/7 NRI: +91 99285 93122</span>
-                </a>
+                <div className="sks-drawer-actions-grid">
+                  <a
+                    href="tel:+919928593122"
+                    className="sks-drawer-action-btn sks-drawer-btn-call"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#f5cb68] shrink-0" />
+                    <span>Call 24/7 NRI</span>
+                  </a>
 
-                <a
-                  href="https://wa.me/919928529222?text=Hello%20SKS%20INFI%2C%20I%20would%20like%20to%20inquire%20about%20financial%20services"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sks-drawer-action-btn sks-drawer-btn-wa"
-                >
-                  <i className="fab fa-whatsapp text-base"></i>
-                  <span>Chat on WhatsApp</span>
-                </a>
+                  <a
+                    href="https://wa.me/919928529222?text=Hello%20SKS%20INFI%2C%20I%20would%20like%20to%20inquire%20about%20financial%20services"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sks-drawer-action-btn sks-drawer-btn-wa"
+                  >
+                    <i className="fab fa-whatsapp text-sm"></i>
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
 
                 {/* Social icons in drawer bottom */}
                 <div className="sks-drawer-socials">
