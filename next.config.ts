@@ -15,6 +15,36 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/ncd",
+        destination: "/ncd-and-fixed-deposit",
+        permanent: true,
+      },
+      {
+        source: "/ncd.php",
+        destination: "/ncd-and-fixed-deposit",
+        permanent: true,
+      },
+      {
+        source: "/fixed-deposit",
+        destination: "/ncd-and-fixed-deposit",
+        permanent: true,
+      },
+      {
+        source: "/fixed-deposit.php",
+        destination: "/ncd-and-fixed-deposit",
+        permanent: true,
+      },
+      {
+        source: "/fixed_deposit",
+        destination: "/ncd-and-fixed-deposit",
+        permanent: true,
+      },
+      {
+        source: "/ncd-fixed-deposit",
+        destination: "/ncd-and-fixed-deposit",
+        permanent: true,
+      },
+      {
         source: "/sitemap.html",
         destination: "/sitemap",
         permanent: true,

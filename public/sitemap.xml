@@ -139,12 +139,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sksinfi.com/fixed-deposit</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.sksinfi.com/general</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -223,7 +217,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sksinfi.com/ncd</loc>
+    <loc>https://www.sksinfi.com/ncd-and-fixed-deposit</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

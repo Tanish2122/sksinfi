@@ -139,6 +139,14 @@ export default async function DynamicLegacyPage({ params }: PageProps) {
   if (cleanSlug === "blog" || cleanSlug === "blogs") {
     redirect("/blogs");
   }
+  if (
+    cleanSlug === "ncd" ||
+    cleanSlug === "fixed-deposit" ||
+    cleanSlug === "fixed_deposit" ||
+    cleanSlug === "ncd-fixed-deposit"
+  ) {
+    redirect("/ncd-and-fixed-deposit");
+  }
   if (cleanSlug === "msme") {
     redirect("/msme");
   }
