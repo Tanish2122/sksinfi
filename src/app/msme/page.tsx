@@ -225,7 +225,7 @@ export default function MsmePage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalService, setModalService] = useState("MSME Financial Solutions");
   const [selectedServiceTab, setSelectedServiceTab] = useState(MSME_SERVICES[0].id);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Quick form state
   const [name, setName] = useState("");

@@ -942,7 +942,7 @@ export default function SingleMsmeClient({ page }: SingleMsmeClientProps) {
   const [formError, setFormError] = useState("");
 
   // FAQ state
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
